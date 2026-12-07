@@ -13,15 +13,22 @@ kommit-frontend-solo/
 ├── docs/
 │   └── TECH.md         # la stack installée, avec les versions
 ├── index.html          # le point d'entrée HTML, monte /src/main.tsx
+├── .env.example        # les variables d'environnement attendues, à copier en .env
 ├── public/             # les fichiers servis tels quels, sans passer par le build
 ├── src/
 │   ├── main.tsx        # monte l'app dans le DOM, importe le CSS global
 │   ├── App.tsx         # assemble l'app : providers et routes
 │   ├── index.css       # Tailwind et les tokens de thème shadcn
 │   ├── components/
-│   │   └── ui/         # les composants génériques, dont ceux générés par shadcn
-│   └── lib/
-│       └── utils.ts    # le helper cn de shadcn
+│   │   ├── ui/         # les composants génériques, dont ceux générés par shadcn
+│   │   └── pages/      # un dossier par écran, avec ses morceaux spécifiques
+│   │       └── Home/
+│   ├── lib/
+│   │   ├── api/        # le seul endroit qui connaît le réseau
+│   │   ├── queryClient.ts  # la config de TanStack Query
+│   │   └── utils.ts    # le helper cn de shadcn
+│   └── types/
+│       └── apiContract.ts  # le contrat partagé avec le backend
 ├── components.json     # la config de la CLI shadcn
 ├── vite.config.ts      # plugins Vite et résolution de l'alias @/
 ├── tsconfig*.json      # tsconfig.json référence app et node
