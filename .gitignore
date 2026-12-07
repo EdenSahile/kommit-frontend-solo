@@ -21,9 +21,6 @@ logs/
 # Notes de session : lues une fois puis périmées, rien à versionner
 handoffs/
 
-# Préférences d'éditeur personnelles, pas de la config d'équipe
-.vscode/
-
 # Artefacts d'outillage
 .playwright-mcp/
 test-results/

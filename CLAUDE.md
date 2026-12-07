@@ -1,0 +1,40 @@
+# kommit-frontend-solo
+
+Le frontend de Kommit : une application React construite par Vite, qui consomme l'API du repo `kommit-backend-solo`.
+
+## Arborescence
+
+```
+kommit-frontend-solo/
+├── CLAUDE.md           # ce fichier
+├── .claude/
+│   ├── rules/          # les règles de code du repo
+│   └── skills/         # vide pour l'instant
+├── docs/
+│   └── TECH.md         # la stack installée, avec les versions
+├── index.html          # le point d'entrée HTML, monte /src/main.tsx
+├── .env.example        # les variables d'environnement attendues, à copier en .env
+├── public/             # les fichiers servis tels quels, sans passer par le build
+├── src/
+│   ├── main.tsx        # monte l'app dans le DOM, importe le CSS global
+│   ├── App.tsx         # assemble l'app : providers et routes
+│   ├── index.css       # Tailwind et les tokens de thème shadcn
+│   ├── components/
+│   │   ├── ui/         # les composants génériques, dont ceux générés par shadcn
+│   │   └── pages/      # un dossier par écran, avec ses morceaux spécifiques
+│   │       └── Home/
+│   ├── lib/
+│   │   ├── api/        # le seul endroit qui connaît le réseau
+│   │   ├── queryClient.ts  # la config de TanStack Query
+│   │   └── utils.ts    # le helper cn de shadcn
+│   └── types/
+│       └── apiContract.ts  # le contrat partagé avec le backend
+├── components.json     # la config de la CLI shadcn
+├── vite.config.ts      # plugins Vite et résolution de l'alias @/
+├── tsconfig*.json      # tsconfig.json référence app et node
+└── package.json
+```
+
+**Cette arborescence décrit ce qui existe, pas ce qui est prévu.** Elle se met à jour dans le même commit que le changement : dès qu'un dossier apparaît ou disparaît, il apparaît ou disparaît ici.
+
+Elle ne remplace pas `.claude/rules/architecture-frontend.md`, qui est la seule source pour la structure **cible**, le rôle de chaque emplacement et le sens autorisé des dépendances. Les 2 fichiers ne se recouvrent donc pas : ici l'état du jour, là-bas la convention.
