@@ -1,0 +1,33 @@
+# Dépendances
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+
+# Variables d'environnement : ne partent jamais sur GitHub
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+logs/
+
+# Réglages Claude Code propres à une machine
+.claude/settings.local.json
+
+# Notes de session : lues une fois puis périmées, rien à versionner
+handoffs/
+
+# Préférences d'éditeur personnelles, pas de la config d'équipe
+.vscode/
+
+# Artefacts d'outillage
+.playwright-mcp/
+test-results/
+playwright-report/
+
+# macOS
+.DS_Store
