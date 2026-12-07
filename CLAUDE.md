@@ -25,10 +25,10 @@ kommit-frontend-solo/
 │   │       └── Home/
 │   ├── lib/
 │   │   ├── api/        # le seul endroit qui connaît le réseau
-│   │   ├── queryClient.ts  # la config de TanStack Query
-│   │   └── utils.ts    # le helper cn de shadcn
+│   │   └── queryClient.ts  # la config de TanStack Query
 │   └── types/
-│       └── apiContract.ts  # le contrat partagé avec le backend
+│       ├── apiContract.ts  # partagé au bit près avec le backend, ne pas modifier
+│       └── health.ts   # les routes de santé, hors contrat partagé
 ├── components.json     # la config de la CLI shadcn
 ├── vite.config.ts      # plugins Vite et résolution de l'alias @/
 ├── tsconfig*.json      # tsconfig.json référence app et node

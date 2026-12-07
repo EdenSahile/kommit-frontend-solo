@@ -34,12 +34,16 @@ src/
 **`lib/`** — la couche **infra** : tout ce qui adapte le monde extérieur au projet, et rien d'autre. Ni métier, ni affichage.
 
 - **`lib/api/`** est le seul endroit qui connaît le réseau : l'URL de l'API, la forme des erreurs, un fichier par domaine, et les clés de cache. C'est l'équivalent frontend de la couche `repositories/` du backend : le seul endroit qui sait *comment* on va chercher les données.
-- La configuration des librairies tierces (client de requêtes…) vit à la racine de `lib/`.
-- **Exception assumée : `lib/utils.ts`.** Il ne contient que `cn()`, le helper de fusion de classes CSS, qui est une fonction pure et n'adapte donc rien. Il est là parce que c'est l'emplacement par défaut de shadcn, déclaré dans `components.json` sous `aliases.utils`. **Ne pas le déplacer** : tous les composants générés importent `cn` depuis cet alias, et la CLI le régénérerait à cet endroit. Cette exception ne s'étend à rien d'autre : aucun autre helper pur ne se range dans `lib/`, sa place est dans `logic/`.
+- La configuration des librairies tierces (client de requêtes…) vit à la racine de `lib/`, comme `lib/queryClient.ts`.
+- **Pas de `lib/utils.ts`.** shadcn ne génère plus le helper `cn` à partir de `clsx` et `tailwind-merge` : il le publie compilé dans le paquet `cn`, et les composants générés font `import { cn } from "cn"`. Le fichier n'était plus qu'un ré-export que personne n'importait, il a été supprimé. Si une version future de shadcn revenait à l'import par alias, `shadcn init` le recréerait à l'emplacement déclaré dans `components.json` (`aliases.utils`).
+- Aucun helper pur ne se range dans `lib/` : sa place est dans `logic/`.
 
 **`data/`** — le **contenu statique des écrans** : titres, labels, placeholders, libellés de boutons, textes de pied de page. Ce ne sont pas des bouchons en attendant l'API, ces fichiers restent quand l'API arrive. Une donnée qui vient du serveur ne se range jamais ici.
 
-**`types/`** — le contrat d'API partagé avec le backend. Son vocabulaire se reprend tel quel, voir `code-naming.md`.
+**`types/`** — les types de l'API. Leur vocabulaire se reprend tel quel, voir `code-naming.md`.
+
+- **`types/apiContract.ts` ne se modifie jamais depuis ce repo.** Il est partagé **au bit près** avec `kommit-backend-solo` : les 2 repos implémentent les 2 faces des mêmes types, et y ajouter une ligne d'un seul côté casse la couture. Un type qui manque se demande, il ne s'ajoute pas ici.
+- **Un endpoint hors contrat prend son propre fichier** dans `types/`, à côté. C'est le cas de `types/health.ts`, pour `/health` et `/db-health` que le contrat ne couvre pas.
 
 **`assets/`** — uniquement les images réellement utilisées au runtime, en noms sémantiques.
 
