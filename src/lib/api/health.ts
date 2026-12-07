@@ -1,5 +1,5 @@
 import { API_URL, ApiError } from '@/lib/api/client'
-import type { DbHealth, Health } from '@/types/apiContract'
+import type { DbHealth, Health } from '@/types/health'
 
 export const getHealth = async (): Promise<Health> => {
   const response = await fetch(`${API_URL}/health`)
