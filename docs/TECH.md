@@ -1,32 +1,42 @@
 # Stack technique
 
+Les versions sont celles réellement installées dans `node_modules`, pas les plages
+déclarées dans `package.json`.
+
 ## Frontend
 
-- **Langage** : TypeScript (v6)
-- **Framework** : React (v19)
-- **Build** : Vite (v8)
-- **Styling** : Tailwind (v4), shadcn/ui (avec Base UI)
-- **Icônes** : Lucide
-- **Routing** : React Router (v8)
-- **Données** : TanStack Query (v5)
-
-## Infra
-
-- **Hébergement front** : Vercel
-- **Hébergement back** : Render
-- **Versionnement et CI/CD** : GitHub, GitHub Actions
-- **Suivi** : Notion
+- React 19.3.1
+- TypeScript 6.0.3
+- Vite 8.4.1
+- Tailwind CSS 4.3.5
+- shadcn/ui (Base UI 1.9.0)
+- Lucide 1.88.0
+- TanStack Query 5.108.5
+- React Router 8.5.3
+- ESLint 10.17.0 (avec typescript-eslint 8.75.0)
 
 ## Pas encore installé
 
-Le ticket KOM-04 limite l'installation aux dépendances nécessaires à ses règles métier. Deux briques de la stack cible attendent donc leur ticket :
+Ces briques appartiennent à la stack cible et attendent leur ticket. Elles ne sont
+disponibles ni dans `package.json`, ni dans `node_modules`.
 
-- **Validation** : Zod
-- **Tests** : Vitest, React Testing Library, Playwright
-- **Linter** : non retenu pour l'instant
+- Zod
+- Vitest
+- React Testing Library
+- Playwright
+
+## Infra
+
+- Vercel, hébergement du front
+- Render, hébergement du back
+- GitHub, versionnement (`EdenSahile/kommit-frontend-solo`)
+- Notion, suivi des tickets
+
+GitHub Actions fait partie de la cible, mais aucun workflow n'existe encore dans ce repo.
 
 ## Notes de version
 
-- **TypeScript v6 et pas v7** : v6 est retenue pour la compatibilité avec ESLint v10. Le scaffold Vite propose v7 par défaut, la version est donc épinglée à `^6.0.0` dans le `package.json`.
-- **`baseUrl` absent du tsconfig** : TypeScript 6 le déprécie. L'alias `@/` ne repose que sur `paths`, résolu relativement à l'emplacement du tsconfig.
-- **`cn` vient du paquet `cn`** : shadcn ne génère plus le helper à partir de `clsx` + `tailwind-merge`, il publie une version compilée. `src/lib/utils.ts` le ré-exporte pour garder l'alias déclaré dans `components.json`.
+- **TypeScript 6 et pas 7** : la 6 est retenue pour la compatibilité avec ESLint 10. Le
+  scaffold Vite propose la 7 par défaut, la version est donc épinglée à `^6.0.0` dans le
+  `package.json`. Le peer de `typescript-eslint` accepte `>=4.8.4 <6.1.0` : passer en
+  TypeScript 6.1 le casserait.
