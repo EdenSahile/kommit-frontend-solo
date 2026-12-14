@@ -5,7 +5,8 @@ description: Déroule seul tout le workflow d'un ticket frontend, de l'intégrat
 
 ## Entrée
 
-- Le **lien (ou l'ID) du ticket** Notion. Le lien de la maquette se lit dans le ticket.
+- Le **lien (ou l'ID) du ticket** Notion.
+- Le dossier **`maquettes/<série>/`**, déjà extrait à la racine du repo : le code brut, les assets et le `FLOW.md` de la maquette.
 
 ## Sortie
 
@@ -26,8 +27,8 @@ Il n'écrit lui-même ni test ni code : il enchaîne les points d'entrée des é
 
 Lancer `date` au début, puis à la fin de chaque étape.
 
-1. **Démarrer.** Lire le ticket (ID, titre, lien de la maquette). Créer la branche `<TICKET_ID>-<titre-en-kebab-case>` depuis `dev`.
-2. **Intégrer la maquette.** Lancer `/write-ui` avec le lien de la maquette du ticket (accords 1 et 2). Commiter.
+1. **Démarrer.** Lire le ticket (ID, titre). La branche de travail est `<TICKET_ID>-<titre-en-kebab-case>`. Si elle existe déjà, s'y placer et travailler dessus telle quelle : ni recréation, ni rebase sur `dev`, les commits qu'elle porte déjà font partie du ticket. Sinon, la créer depuis `dev`.
+2. **Intégrer la maquette.** Lancer `/write-ui` sur le dossier `maquettes/<série>/` du ticket (accords 1 et 2). Commiter.
 3. **Planifier les tests.** Lancer l'agent `test-planner` sur le ticket. Commiter `testing/inventaire-<TICKET_ID>.md`.
 4. **Écrire les tests.** Lancer `/write-tests`. Commiter les tests et les smokes.
 5. **Écrire le code.** Lancer `/write-code` jusqu'à ce que la suite soit verte. Puis lancer `e2e-test-writer` et `pnpm test:e2e` (accord 5). Commiter.
@@ -37,7 +38,7 @@ Lancer `date` au début, puis à la fin de chaque étape.
 
 ## Accords donnés d'avance
 
-1. **La source de la maquette** : prendre le lien Figma du ticket, sans demander d'autre source.
+1. **La source de la maquette** : c'est le dossier `maquettes/<série>/` déjà extrait, jamais Figma. Le projet n'a pas d'accès au fichier Figma : une ré-extraction échouerait, et personne ne serait là pour le rattraper. Quand ce dossier existe, `write-ui` demande normalement s'il faut le réutiliser ou le ré-extraire : la réponse est « réutiliser », son étape 1 se saute et on entre directement à son étape 2. Si plusieurs séries coexistent, prendre celle que le ticket désigne.
 2. **Le plan d'intégration de `/write-ui`** : l'accord est donné. Trancher chaque point d'arbitrage avec l'option recommandée, écrire le plan et les choix dans la conversation, puis implémenter.
 3. **Décision structurante** (nouvelle dépendance, nouveau dossier de premier niveau, fichier hors des couches) : l'accord est donné. L'exécuter, sans passer en mode plan.
 4. **Un test qui semble faux** : ne pas le modifier, le noter dans le compte rendu et continuer.
