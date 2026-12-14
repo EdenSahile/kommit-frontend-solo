@@ -13,19 +13,21 @@ description: Amène le travail terminé jusqu'à la Pull Request, sans merger. P
 
 ---
 
-Le skill s'arrête là. Il ne merge pas, et **ne touche pas au ticket Notion** : tant que rien n'est mergé ni déployé, il n'y a rien à tester — le ticket reste où il est et n'ira en `TESTING` qu'après le merge et le déploiement.
+Le skill s'arrête là. Il ne merge pas, et **ne touche pas au ticket Notion** : tant que rien n'est mergé ni déployé, il n'y a rien à tester : le ticket reste où il est et n'ira en `TESTING` qu'après le merge et le déploiement.
 
 ## Étapes
 
-1. **Vérifier le point de départ.** `git status` et branche courante. S'il reste des changements non commités, le signaler et demander — ne pas commiter à la place de l'utilisateur.
+1. **Vérifier le point de départ.** `git status` et branche courante. S'il reste des changements non commités, le signaler et demander, sans commiter à la place de l'utilisateur.
 2. **Passer le verrou.** `pnpm lint`, puis `pnpm build` (typecheck via `tsc -b` + build Vite), puis `pnpm test:run` (Vitest, les tests unitaires colocalisés).
+   - **Script absent du `package.json`** (`Command "test:run" not found`) : sauter l'étape et le signaler dans le corps de la PR. Un outil pas encore installé n'est pas un verrou en échec.
+   - **Script présent mais rouge** : s'arrêter, rien n'est poussé.
 3. **Pousser.** `git push -u origin <branche>`.
 4. **Ouvrir la PR.** `gh pr create --base dev --head <branche>`, titre clair et corps dérivé des commits de la branche. Afficher l'URL.
 
 ## Règles
 
-- **Le verrou est bloquant.** Au premier rouge : on s'arrête, on montre la sortie réelle de la commande, et **rien n'est poussé**. Ne jamais contourner un test qui échoue ni le désactiver pour pouvoir pousser.
+- **Le verrou est bloquant quand il tourne.** Au premier rouge : on s'arrête, on montre la sortie réelle de la commande, et **rien n'est poussé**. Ne jamais contourner un test qui échoue ni le désactiver pour pouvoir pousser. Le cas du script absent est traité à l'étape 2.
 - **Le verrou = lint + typecheck + test unitaires, rien d'autre.** Les **e2e Playwright** (`pnpm test:e2e`) sont **hors verrou** : ils tournent hors CI et exigent le backend lancé sur `http://localhost:3000`, donc ils ne conditionnent pas l'ouverture de la PR. Ne pas les lancer dans ce skill.
 - **⛔ Ne jamais merger.** Le merge vers `dev` est une décision explicite de l'utilisateur, donnée pour CETTE PR précise (cf. la rule Git du repo). Ouvrir la PR ne vaut pas autorisation.
 - **Un seul repo à la fois** : celui de la branche courante (`kommit-frontend`). Ne pas pousser ni ouvrir de PR pour un autre repo (cf. rule `perimetre-frontend`).
-- **Rapporter l'état réel.** Si une étape échoue (push refusé, `gh` non authentifié), le dire franchement avec l'erreur — ne pas prétendre que c'est fait.
+- **Rapporter l'état réel.** Si une étape échoue (push refusé, `gh` non authentifié), le dire franchement avec l'erreur, sans prétendre que c'est fait.
