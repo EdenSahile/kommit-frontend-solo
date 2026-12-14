@@ -8,8 +8,10 @@ Le frontend de Kommit : une application React construite par Vite, qui consomme 
 kommit-frontend-solo/
 ├── CLAUDE.md           # ce fichier
 ├── .claude/
+│   ├── hooks/          # les hooks Claude Code, câblés dans settings.json
 │   ├── rules/          # les règles de code du repo
-│   └── skills/         # vide pour l'instant
+│   ├── skills/         # vide pour l'instant
+│   └── settings.json   # les réglages Claude Code du repo
 ├── docs/
 │   └── TECH.md         # la stack installée, avec les versions
 ├── index.html          # le point d'entrée HTML, monte /src/main.tsx
@@ -30,11 +32,18 @@ kommit-frontend-solo/
 │       ├── apiContract.ts  # partagé au bit près avec le backend, ne pas modifier
 │       └── health.ts   # les routes de santé, hors contrat partagé
 ├── components.json     # la config de la CLI shadcn
+├── eslint.config.js    # les règles ESLint, lancées par le script lint
 ├── vite.config.ts      # plugins Vite et résolution de l'alias @/
 ├── tsconfig*.json      # tsconfig.json référence app et node
+├── pnpm-workspace.yaml # les versions acceptées sous le seuil d'âge de pnpm
 └── package.json
 ```
 
 **Cette arborescence décrit ce qui existe, pas ce qui est prévu.** Elle se met à jour dans le même commit que le changement : dès qu'un dossier apparaît ou disparaît, il apparaît ou disparaît ici.
 
 Elle ne remplace pas `.claude/rules/architecture-frontend.md`, qui est la seule source pour la structure **cible**, le rôle de chaque emplacement et le sens autorisé des dépendances. Les 2 fichiers ne se recouvrent donc pas : ici l'état du jour, là-bas la convention.
+
+**`docs/TECH.md` suit la même règle** : toute arrivée ou suppression de dépendance
+(`pnpm add`, `pnpm remove`) s'y répercute dans le même commit. Une brique qui arrive
+quitte la section « Pas encore installé » pour la liste du haut, avec la version
+réellement installée.
