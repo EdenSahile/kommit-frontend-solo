@@ -17,6 +17,11 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        brand:
+          "border-brand bg-[linear-gradient(132.93deg,#0051ae_0%,#0969da_100%)] text-white hover:opacity-80 disabled:opacity-30",
+        brandOutline:
+          "border-brand bg-white text-brand-text hover:opacity-80",
+        tertiary: "bg-white text-grey-blue hover:opacity-80",
       },
       size: {
         default:
@@ -30,6 +35,10 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        nav: "h-auto rounded-[4px] px-4 py-3 text-base font-semibold leading-6",
+        navIcon:
+          "h-auto gap-2 rounded-lg py-3 pr-3 pl-4 text-base font-semibold leading-6 [&_svg:not([class*='size-'])]:size-6",
+        auth: "h-[43px] w-full rounded-[4px] text-sm font-bold tracking-[-0.35px] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]",
       },
     },
     defaultVariants: {
