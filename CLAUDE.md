@@ -18,6 +18,12 @@ kommit-frontend-solo/
 │   ├── testing-strategy.md       # ce qui se teste en unitaire, en smoke, en e2e
 │   ├── vocabulaire-maquette.md   # les mots employés pour parler d'une maquette Figma
 │   └── workflow-ticket-frontend.md  # le déroulé d'un ticket, de la maquette au ship
+├── maquettes/          # les extractions Figma, un dossier par flux
+│   └── F1/             # le flux d'authentification, 16 frames
+│       ├── FLOW.md     # le parcours et les états, décrits en clair
+│       ├── screenshots/    # les captures des frames, pour comprendre le flux
+│       ├── code-brut/      # le code rendu par le MCP Figma, source des valeurs
+│       └── assets-bruts/   # les SVG et images, commités car les URLs expirent
 ├── index.html          # le point d'entrée HTML, monte /src/main.tsx
 ├── .env.example        # les variables d'environnement attendues, à copier en .env
 ├── public/             # les fichiers servis tels quels, sans passer par le build
