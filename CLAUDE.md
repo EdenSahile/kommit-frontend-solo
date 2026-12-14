@@ -8,12 +8,16 @@ Le frontend de Kommit : une application React construite par Vite, qui consomme 
 kommit-frontend-solo/
 ├── CLAUDE.md           # ce fichier
 ├── .claude/
+│   ├── agents/         # les subagents du workflow de ticket
 │   ├── hooks/          # les hooks Claude Code, câblés dans settings.json
 │   ├── rules/          # les règles de code du repo
-│   ├── skills/         # vide pour l'instant
+│   ├── skills/         # les skills du workflow de ticket
 │   └── settings.json   # les réglages Claude Code du repo
 ├── docs/
-│   └── TECH.md         # la stack installée, avec les versions
+│   ├── TECH.md         # la stack installée, avec les versions
+│   ├── testing-strategy.md       # ce qui se teste en unitaire, en smoke, en e2e
+│   ├── vocabulaire-maquette.md   # les mots employés pour parler d'une maquette Figma
+│   └── workflow-ticket-frontend.md  # le déroulé d'un ticket, de la maquette au ship
 ├── index.html          # le point d'entrée HTML, monte /src/main.tsx
 ├── .env.example        # les variables d'environnement attendues, à copier en .env
 ├── public/             # les fichiers servis tels quels, sans passer par le build
