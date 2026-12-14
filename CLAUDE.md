@@ -28,6 +28,7 @@ kommit-frontend-solo/
 ├── .env.example        # les variables d'environnement attendues, à copier en .env
 ├── public/             # les fichiers servis tels quels, sans passer par le build
 ├── src/
+│   ├── setupTests.ts   # étend expect avec jest-dom, chargé par Vitest
 │   ├── main.tsx        # monte l'app dans le DOM, importe le CSS global
 │   ├── App.tsx         # assemble l'app : providers et routes
 │   ├── index.css       # Tailwind et les tokens de thème shadcn
@@ -43,7 +44,8 @@ kommit-frontend-solo/
 │       └── health.ts   # les routes de santé, hors contrat partagé
 ├── components.json     # la config de la CLI shadcn
 ├── eslint.config.js    # les règles ESLint, lancées par le script lint
-├── vite.config.ts      # plugins Vite et résolution de l'alias @/
+├── playwright.config.ts # les parcours e2e, leur serveur et leur navigateur
+├── vite.config.ts      # plugins Vite, alias @/ et configuration de Vitest
 ├── tsconfig*.json      # tsconfig.json référence app et node
 ├── pnpm-workspace.yaml # les versions acceptées sous le seuil d'âge de pnpm
 └── package.json
