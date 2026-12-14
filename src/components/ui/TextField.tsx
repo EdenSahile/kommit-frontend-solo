@@ -27,7 +27,7 @@ function TextField({ id, label, error, ...inputProps }: TextFieldProps) {
         {...inputProps}
       />
       {error ? (
-        <p id={errorId} className="w-full text-xs text-warning">
+        <p id={errorId} role="alert" className="w-full text-xs text-warning">
           {error}
         </p>
       ) : null}

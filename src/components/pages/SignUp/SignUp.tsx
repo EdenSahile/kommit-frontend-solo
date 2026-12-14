@@ -55,7 +55,7 @@ function SignUp() {
   }
 
   const setField = (field: keyof typeof values) => (value: string) => {
-    signUpMutation.reset()
+    if (signUpMutation.isError) signUpMutation.reset()
     setValues((current) => ({ ...current, [field]: value }))
   }
 
@@ -79,6 +79,7 @@ function SignUp() {
         <form className="flex w-full flex-col items-center gap-8" onSubmit={handleSubmit}>
           <TextField
             id="signup-name"
+            autoComplete="given-name"
             label={signUpTexts.fields.name.label}
             value={values.name}
             error={shownFormatErrors.name}
@@ -87,6 +88,7 @@ function SignUp() {
           <TextField
             id="signup-email"
             type="email"
+            autoComplete="email"
             label={signUpTexts.fields.email.label}
             placeholder={signUpTexts.fields.email.placeholder}
             value={values.email}
@@ -96,6 +98,7 @@ function SignUp() {
           <TextField
             id="signup-password"
             type="password"
+            autoComplete="new-password"
             label={signUpTexts.fields.password.label}
             value={values.password}
             error={shownFormatErrors.password}

@@ -73,11 +73,15 @@ function Home() {
     </>
   )
 
+  // Tant que la session n'a pas répondu, l'accueil ne tranche pas entre visiteur et
+  // connecté : il afficherait l'état visiteur avant de basculer.
+  if (sessionQuery.isPending) {
+    return <PageShell />
+  }
+
   return (
-    <PageShell headerAction={sessionQuery.isPending ? null : headerAction}>
+    <PageShell headerAction={headerAction}>
       <div className="flex w-full flex-col items-center gap-3 px-6 py-[60px] text-center md:px-[200px]">
-        {sessionQuery.isPending ? null : (
-        <>
         <h1 className="text-[48px] leading-[57.6px] font-bold text-ink">
           {greeting ? greeting.lead : homeTexts.visitorTitle}
           <span className="text-brand-accent">
@@ -87,8 +91,6 @@ function Home() {
         <p className="max-w-[544px] text-lg leading-7 text-grey-blue">
           {greeting ? homeTexts.memberSubtitle : homeTexts.visitorSubtitle}
         </p>
-        </>
-        )}
       </div>
     </PageShell>
   )

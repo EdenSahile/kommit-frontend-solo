@@ -42,7 +42,7 @@ function SignIn() {
   }
 
   const setField = (field: keyof typeof values) => (value: string) => {
-    signInMutation.reset()
+    if (signInMutation.isError) signInMutation.reset()
     setValues((current) => ({ ...current, [field]: value }))
   }
 
@@ -64,6 +64,7 @@ function SignIn() {
           <TextField
             id="signin-email"
             type="email"
+            autoComplete="email"
             label={signInTexts.fields.email.label}
             placeholder={signInTexts.fields.email.placeholder}
             value={values.email}
@@ -72,6 +73,7 @@ function SignIn() {
           <TextField
             id="signin-password"
             type="password"
+            autoComplete="current-password"
             label={signInTexts.fields.password.label}
             value={values.password}
             onChange={(event) => setField('password')(event.target.value)}

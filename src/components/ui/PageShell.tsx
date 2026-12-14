@@ -8,7 +8,7 @@ function PageShell({
   children,
 }: {
   headerAction?: ReactNode
-  children: ReactNode
+  children?: ReactNode
 }) {
   return (
     <div className="flex min-h-screen flex-col items-center bg-surface">
