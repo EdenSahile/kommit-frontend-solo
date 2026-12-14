@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import PageShell from '@/components/ui/PageShell'
 import { homeTexts } from '@/data/home'
 import { getSession, signOut } from '@/lib/api/auth'
@@ -59,12 +59,15 @@ function Home() {
     </Button>
   ) : (
     <>
-      <Button variant="brandOutline" size="nav" render={<Link to="/signin" />}>
+      <Link
+        to="/signin"
+        className={buttonVariants({ variant: 'brandOutline', size: 'nav' })}
+      >
         {homeTexts.signIn}
-      </Button>
-      <Button variant="brand" size="nav" render={<Link to="/signup" />}>
+      </Link>
+      <Link to="/signup" className={buttonVariants({ variant: 'brand', size: 'nav' })}>
         {homeTexts.signUp}
-      </Button>
+      </Link>
     </>
   )
 

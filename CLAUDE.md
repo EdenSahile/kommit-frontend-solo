@@ -27,6 +27,8 @@ kommit-frontend-solo/
 ├── index.html          # le point d'entrée HTML, monte /src/main.tsx
 ├── .env.example        # les variables d'environnement attendues, à copier en .env
 ├── public/             # les fichiers servis tels quels, sans passer par le build
+├── e2e/                # les parcours Playwright, hors de src/ et de son alias @/
+├── testing/            # l'inventaire de test et les smokes, un fichier par ticket
 ├── src/
 │   ├── setupTests.ts   # étend expect avec jest-dom, chargé par Vitest
 │   ├── main.tsx        # monte l'app dans le DOM, importe le CSS global
@@ -35,7 +37,14 @@ kommit-frontend-solo/
 │   ├── components/
 │   │   ├── ui/         # les composants génériques, dont ceux générés par shadcn
 │   │   └── pages/      # un dossier par écran, avec ses morceaux spécifiques
-│   │       └── Home/
+│   │       ├── Home/       # l'accueil, visiteur ou connecté
+│   │       ├── SignIn/     # la page de connexion
+│   │       └── SignUp/     # la page d'inscription
+│   ├── logic/          # la logique métier, en fonctions pures sans React
+│   │   ├── auth/           # validation, activation des boutons, erreurs, toast
+│   │   └── greeting/       # la phrase d'accueil de l'utilisateur connecté
+│   ├── data/           # le contenu statique des écrans (textes, libellés)
+│   ├── assets/         # les images utilisées au runtime
 │   ├── lib/
 │   │   ├── api/        # le seul endroit qui connaît le réseau
 │   │   └── queryClient.ts  # la config de TanStack Query

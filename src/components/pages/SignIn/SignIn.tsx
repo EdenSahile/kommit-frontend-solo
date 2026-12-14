@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 
 import AuthCard from '@/components/ui/AuthCard'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import PageShell from '@/components/ui/PageShell'
 import SubmitLabel from '@/components/ui/SubmitLabel'
 import TextField from '@/components/ui/TextField'
@@ -46,9 +46,9 @@ function SignIn() {
   return (
     <PageShell
       headerAction={
-        <Button variant="brand" size="nav" render={<Link to="/signup" />}>
+        <Link to="/signup" className={buttonVariants({ variant: 'brand', size: 'nav' })}>
           {homeTexts.signUp}
-        </Button>
+        </Link>
       }
     >
       <AuthCard

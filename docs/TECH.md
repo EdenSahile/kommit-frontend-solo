@@ -13,6 +13,8 @@ déclarées dans `package.json`.
 - Lucide 1.88.0
 - TanStack Query 5.108.5
 - React Router 8.5.3
+- Sonner 2.0.8 (les toasts, via shadcn/ui)
+- Inter Variable 5.3.2 (la police de la maquette)
 - ESLint 10.17.0 (avec typescript-eslint 8.75.0)
 
 ## Tests
