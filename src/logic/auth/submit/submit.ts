@@ -1,15 +1,20 @@
 import type { SignInFormValues, SignUpFormValues } from '@/logic/auth/validation/validation'
 
 export function isSignUpSubmitDisabled(
-  _values: SignUpFormValues,
-  _isPending: boolean,
+  values: SignUpFormValues,
+  isPending: boolean,
 ): boolean {
-  return false
+  return (
+    isPending ||
+    values.name.trim() === '' ||
+    values.email === '' ||
+    values.password === ''
+  )
 }
 
 export function isSignInSubmitDisabled(
-  _values: SignInFormValues,
-  _isPending: boolean,
+  values: SignInFormValues,
+  isPending: boolean,
 ): boolean {
-  return false
+  return isPending || values.email === '' || values.password === ''
 }

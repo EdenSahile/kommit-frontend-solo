@@ -1,5 +1,7 @@
+import { toastMessages } from '@/data/auth'
+
 export type AuthAction = 'signUp' | 'signIn'
 
-export function composeArrivalToast(_action: AuthAction, _firstName: string): string {
-  return ''
+export function composeArrivalToast(action: AuthAction, firstName: string): string {
+  return toastMessages[action](firstName)
 }

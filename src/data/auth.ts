@@ -36,7 +36,6 @@ export const apiErrorMessages = {
   INVALID_CREDENTIALS: 'Email ou mot de passe incorrect.',
   VALIDATION_ERROR: 'Les informations saisies ont été refusées.',
   INTERNAL_ERROR: 'Le serveur est indisponible, réessaye dans un instant.',
-  ROUTE_NOT_FOUND: "La page demandée n'existe pas.",
 }
 
 export const toastMessages = {

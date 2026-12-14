@@ -1,15 +1,59 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { LogOutIcon } from 'lucide-react'
-import { Link } from 'react-router'
+import { useEffect } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
 import PageShell from '@/components/ui/PageShell'
 import { homeTexts } from '@/data/home'
+import { getSession, signOut } from '@/lib/api/auth'
+import { queryKeys } from '@/lib/api/queryKeys'
+import { composeArrivalToast, type AuthAction } from '@/logic/auth/toast/toast'
+import { composeGreeting } from '@/logic/greeting/greeting'
+
+export type HomeArrivalState = { arrivalAction: AuthAction } | null
 
 function Home() {
-  const firstName: string | null = null
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const sessionQuery = useQuery({
+    queryKey: queryKeys.session,
+    queryFn: getSession,
+    retry: false,
+  })
+
+  const firstName = sessionQuery.data?.user.name ?? null
+
+  const signOutMutation = useMutation({
+    mutationFn: signOut,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.session }),
+  })
+
+  const arrivalAction = (location.state as HomeArrivalState)?.arrivalAction ?? null
+
+  useEffect(() => {
+    if (!arrivalAction || !firstName) return
+
+    toast.success(composeArrivalToast(arrivalAction, firstName))
+
+    // L'information de provenance a servi : on la retire de l'entrée d'historique pour
+    // qu'un rechargement ou un retour navigateur ne refasse pas apparaître le toast
+    // (RM24, RM25).
+    void navigate('.', { replace: true, state: null })
+  }, [arrivalAction, firstName, navigate])
+
+  const greeting = firstName ? composeGreeting(firstName) : null
 
   const headerAction = firstName ? (
-    <Button variant="tertiary" size="navIcon">
+    <Button
+      variant="tertiary"
+      size="navIcon"
+      disabled={signOutMutation.isPending}
+      onClick={() => signOutMutation.mutate()}
+    >
       <LogOutIcon />
       {homeTexts.signOut}
     </Button>
@@ -28,13 +72,13 @@ function Home() {
     <PageShell headerAction={headerAction}>
       <div className="flex w-full flex-col items-center gap-3 px-6 py-[60px] text-center md:px-[200px]">
         <h1 className="text-[48px] leading-[57.6px] font-bold text-ink">
-          {firstName ? homeTexts.memberTitle : homeTexts.visitorTitle}
+          {greeting ? greeting.lead : homeTexts.visitorTitle}
           <span className="text-brand-accent">
-            {firstName ? `${firstName}${homeTexts.memberTitleAccent}` : homeTexts.visitorTitleAccent}
+            {greeting ? greeting.accent : homeTexts.visitorTitleAccent}
           </span>
         </h1>
         <p className="max-w-[544px] text-lg leading-7 text-grey-blue">
-          {firstName ? homeTexts.memberSubtitle : homeTexts.visitorSubtitle}
+          {greeting ? homeTexts.memberSubtitle : homeTexts.visitorSubtitle}
         </p>
       </div>
     </PageShell>
