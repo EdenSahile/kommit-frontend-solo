@@ -15,7 +15,13 @@ const targetByCode: Partial<Record<ApiError['code'], AuthErrorTarget>> = {
 
 const messageByCode: Partial<Record<ApiError['code'], string>> = apiErrorMessages
 
-export function describeAuthError(code: ApiError['code']): AuthErrorDisplay {
+export function describeAuthError(
+  code: ApiError['code'] | null,
+): AuthErrorDisplay {
+  if (!code) {
+    return { target: 'form', message: apiErrorMessages.INTERNAL_ERROR }
+  }
+
   return {
     target: targetByCode[code] ?? 'form',
     message: messageByCode[code] ?? apiErrorMessages.INTERNAL_ERROR,

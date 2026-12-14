@@ -30,18 +30,21 @@ function SignIn() {
   })
 
   // Aucun format n'est vérifié au signin (RM20) : seul le serveur tranche (RM13).
-  const serverError =
-    signInMutation.error instanceof ApiError && signInMutation.error.code
-      ? describeAuthError(signInMutation.error.code)
-      : null
+  const serverError = signInMutation.error
+    ? describeAuthError(
+        signInMutation.error instanceof ApiError ? signInMutation.error.code : null,
+      )
+    : null
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     signInMutation.mutate(values)
   }
 
-  const setField = (field: keyof typeof values) => (value: string) =>
+  const setField = (field: keyof typeof values) => (value: string) => {
+    signInMutation.reset()
     setValues((current) => ({ ...current, [field]: value }))
+  }
 
   return (
     <PageShell

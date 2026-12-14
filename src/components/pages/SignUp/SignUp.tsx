@@ -35,10 +35,11 @@ function SignUp() {
   const formatErrors = validateSignUpFormat(values)
   const shownFormatErrors = visibleFormatErrors(formatErrors, hasSubmittedOnce)
 
-  const serverError =
-    signUpMutation.error instanceof ApiError && signUpMutation.error.code
-      ? describeAuthError(signUpMutation.error.code)
-      : null
+  const serverError = signUpMutation.error
+    ? describeAuthError(
+        signUpMutation.error instanceof ApiError ? signUpMutation.error.code : null,
+      )
+    : null
 
   const emailError =
     shownFormatErrors.email ??
@@ -53,8 +54,10 @@ function SignUp() {
     signUpMutation.mutate({ ...values, name: values.name.trim() })
   }
 
-  const setField = (field: keyof typeof values) => (value: string) =>
+  const setField = (field: keyof typeof values) => (value: string) => {
+    signUpMutation.reset()
     setValues((current) => ({ ...current, [field]: value }))
+  }
 
   return (
     <PageShell
