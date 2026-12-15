@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "SLOW_MO=400 playwright test --headed --workers=1"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

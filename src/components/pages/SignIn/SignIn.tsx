@@ -63,6 +63,7 @@ function SignIn() {
         footerTo="/signup"
       >
         <form
+          noValidate
           className="flex w-full flex-col items-center gap-8"
           onSubmit={handleSubmit((submitted) => signInMutation.mutate(submitted))}
         >

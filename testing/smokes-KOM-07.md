@@ -147,7 +147,47 @@ aucun message d'erreur).
 
 | RM | Inventaire | Ce qu'on vérifie | Scénario |
 |---|---|---|---|
-| RM10, RM11, RM20 | 🟢 | Prénom trimé non vide, email bien formé, mot de passe ≥ 8 ; aucun format au signin | aucun smoke, couvert en unitaire |
+| RM10, RM11, RM20 | 🟠 | Prénom trimé non vide, email bien formé, mot de passe ≥ 8 ; aucun format au signin | SM-17, SM-18, compléments smoke |
+
+### SM-17 — RM11 · Email mal formé au signup : notre message s'affiche sous le champ
+
+> ✅ **Ce qu'on vérifie :**
+> - Le message de format vient bien de nous et s'affiche sous le champ email.
+> - La validation native du navigateur n'intercepte pas la soumission. Sans `noValidate`
+>   sur le formulaire, le navigateur affiche sa propre bulle, dans sa langue, et notre
+>   message n'apparaît jamais. L'unitaire ne peut pas le voir : il prouve que le schéma
+>   refuse la valeur, pas que l'écran la signale.
+
+Préconditions : aucune session ouverte.
+
+1. Ouvrir `http://localhost:5173/signup`.
+2. Saisir « Marc » dans « prénom », « marcus » dans « email », un mot de passe d'au
+   moins 8 caractères.
+3. Cliquer sur « Créer un compte ».
+
+Attendu : aucune bulle du navigateur, et « L'adresse email n'est pas valide. » s'affiche
+sous le champ email.
+
+- [ ] Vérifié
+
+---
+
+### SM-18 — RM20 · Email mal formé au signin : c'est le serveur qui tranche
+
+> ✅ **Ce qu'on vérifie :**
+> - Le signin ne vérifie aucun format : la requête part malgré l'email mal formé.
+> - Le message affiché est celui du backend, générique, conforme à RM13.
+
+Préconditions : aucune session ouverte.
+
+1. Ouvrir `http://localhost:5173/signin`.
+2. Saisir « marcus » dans « email » et un mot de passe quelconque.
+3. Cliquer sur « Me connecter ».
+
+Attendu : la requête part, et « Email ou mot de passe incorrect » s'affiche en message du
+formulaire.
+
+- [ ] Vérifié
 | RM30 | 🔴 | Quand les erreurs de format apparaissent et se mettent à jour | SM-14 |
 
 ### SM-14 — RM30 · Les erreurs de format n'apparaissent qu'à la 1re soumission, puis suivent la saisie

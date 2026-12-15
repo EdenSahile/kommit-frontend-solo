@@ -28,7 +28,7 @@ Tri effectué selon `docs/testing-strategy.md`. Une ligne par RM, dans l'ordre d
 
 | RM | Ce qu'on vérifie | Testable unitaire ? | Pourquoi | Comment |
 |---|---|---|---|---|
-| RM10, RM11, RM20 | Prénom trimé non vide, email bien formé, mot de passe ≥ 8 caractères ; aucun format vérifié au signin | 🟢 | Validation client, c'est l'exemple canonique du 🟢 dans la doctrine | Unitaire, test-first |
+| RM10, RM11, RM20 | Prénom trimé non vide, email bien formé, mot de passe ≥ 8 caractères ; aucun format vérifié au signin | 🟠 | Les 3 critères sont à nous, donc testables en unitaire (🟢). Mais l'unitaire prouve que le schéma refuse la valeur, pas que l'écran la signale : la validation native du navigateur peut intercepter avant lui | Unitaire (schéma) + smoke manuel |
 | RM30 | Les erreurs de format apparaissent à la 1re soumission, puis se mettent à jour pendant la saisie | 🔴 | Depuis l'arrivée de react-hook-form, ce comportement est son `mode: 'onSubmit'` + `reValidateMode: 'onChange'`. `tests.md` interdit de tester le câblage react-hook-form | Manuel (smoke navigateur) |
 
 ### État de chargement pendant l'appel
@@ -74,7 +74,6 @@ d'inventaire ne lui correspond, et aucun code n'a été inventé pour la combler
 
 - RM2 — composition de la phrase d'accueil connecté à partir du prénom.
 - RM33 — activation du bouton de signup selon les champs requis, prénom trimé.
-- RM10, RM11, RM20 — validation de format au signup ; aucune validation au signin.
 - RM3, RM4 — choix du libellé de toast selon l'action réalisée.
 
 ### Couverture partielle (🟠 : unitaire **+** smoke manuel)
@@ -82,6 +81,9 @@ d'inventaire ne lui correspond, et aucun code n'a été inventé pour la combler
 - **RM32** — unitaire : la décision d'activation du bouton de signin sur champs vides.
   Smoke à faire : sur `/signin`, champs laissés vides, cliquer sur « Me connecter » et
   vérifier dans l'onglet Réseau qu'aucune requête ne part.
+- **RM10, RM11, RM20** — unitaire : les 3 critères du schéma de signup.
+  Smoke à faire : vérifier qu'un email mal formé affiche bien NOTRE message sous le champ,
+  et pas la bulle de validation native du navigateur, que l'unitaire ne peut pas voir.
 - **RM9, RM13** — unitaire : le mapping d'un code vers son message et sa cible.
   Smoke à faire : contre le vrai backend, une inscription sur un email déjà pris affiche
   « Un compte avec cet email existe déjà. » sous le champ email, et une connexion avec un
