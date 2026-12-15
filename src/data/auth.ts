@@ -23,7 +23,7 @@ export const signInTexts = {
   },
 }
 
-export const securityNoticeText = 'AUTHENTICATION SÉCURISÉE'
+export const securityNoticeText = 'AUTHENTIFICATION SÉCURISÉE'
 
 export const validationMessages = {
   name: 'Le prénom est obligatoire.',
