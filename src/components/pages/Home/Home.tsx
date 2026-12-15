@@ -39,7 +39,8 @@ function Home() {
   useEffect(() => {
     if (!arrivalAction || !firstName) return
 
-    toast.success(composeArrivalToast(arrivalAction, firstName))
+    // L'identifiant évite 2 toasts quand StrictMode rejoue l'effet en développement.
+    toast.success(composeArrivalToast(arrivalAction, firstName), { id: 'arrival' })
 
     // L'information de provenance a servi : on la retire de l'entrée d'historique pour
     // qu'un rechargement ou un retour navigateur ne refasse pas apparaître le toast
