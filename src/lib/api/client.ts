@@ -7,25 +7,38 @@ export const API_URL = configuredUrl ?? 'http://localhost:3000'
 export class ApiError extends Error {
   status: number
   code: ApiErrorBody['code'] | null
+  /** Le texte métier du backend, que le contrat déclare « déjà prêt à afficher ».
+   *  `null` quand la réponse ne porte pas d'`ApiError` exploitable. */
+  apiMessage: string | null
 
-  constructor(status: number, code: ApiErrorBody['code'] | null = null) {
-    super(`L'API a répondu ${status}`)
+  constructor(
+    status: number,
+    code: ApiErrorBody['code'] | null = null,
+    apiMessage: string | null = null,
+  ) {
+    super(apiMessage ?? `L'API a répondu ${status}`)
     this.status = status
     this.code = code
+    this.apiMessage = apiMessage
   }
 }
 
 const isApiErrorBody = (body: unknown): body is ApiErrorBody =>
   typeof body === 'object' &&
   body !== null &&
-  typeof (body as ApiErrorBody).code === 'string'
+  typeof (body as ApiErrorBody).code === 'string' &&
+  typeof (body as ApiErrorBody).message === 'string'
 
-// Le back ré-emballe toute erreur en { code, message } : on remonte le code, qui est ce
-// dont les formulaires ont besoin pour choisir leur message (RM9, RM13).
+// Le back ré-emballe toute erreur en { code, message }. Le code dit OÙ afficher, le
+// message dit QUOI afficher (RM9, RM13) : on remonte les 2.
 export const toApiError = async (response: Response): Promise<ApiError> => {
   const body: unknown = await response.json().catch(() => null)
 
-  return new ApiError(response.status, isApiErrorBody(body) ? body.code : null)
+  if (!isApiErrorBody(body)) {
+    return new ApiError(response.status)
+  }
+
+  return new ApiError(response.status, body.code, body.message)
 }
 
 export const requestJson = async <T>(

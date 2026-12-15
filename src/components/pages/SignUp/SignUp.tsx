@@ -43,6 +43,7 @@ function SignUp() {
   const serverError = signUpMutation.error
     ? describeAuthError(
         signUpMutation.error instanceof ApiError ? signUpMutation.error.code : null,
+        signUpMutation.error instanceof ApiError ? signUpMutation.error.apiMessage : null,
       )
     : null
 

@@ -31,12 +31,11 @@ export const validationMessages = {
   password: 'Le mot de passe doit contenir au moins 8 caractères.',
 }
 
-export const apiErrorMessages = {
-  EMAIL_ALREADY_EXISTS: 'Un compte avec cet email existe déjà.',
-  INVALID_CREDENTIALS: 'Email ou mot de passe incorrect.',
-  VALIDATION_ERROR: 'Les informations saisies ont été refusées.',
-  INTERNAL_ERROR: 'Le serveur est indisponible, réessaye dans un instant.',
-}
+/** Le texte affiché vient du backend, que le contrat déclare « déjà prêt à afficher ».
+ *  Celui-ci ne sert que lorsqu'aucun message exploitable n'est revenu : réseau coupé,
+ *  réponse qui n'est pas une `ApiError`. */
+export const fallbackErrorMessage =
+  'Le serveur est indisponible, réessaye dans un instant.'
 
 export const toastMessages = {
   signUp: (name: string) => `Bienvenue ${name}, ton compte est créé.`,

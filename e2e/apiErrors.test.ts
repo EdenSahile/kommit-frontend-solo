@@ -11,8 +11,9 @@ import {
 
 // Transcription de testing/smokes-KOM-07.md, SM-15 et SM-16.
 
-const EMAIL_TAKEN = 'Un compte avec cet email existe déjà.'
-const BAD_CREDENTIALS = 'Email ou mot de passe incorrect.'
+// Les textes sont ceux du backend : le front les affiche tels quels (RM9, RM13).
+const EMAIL_TAKEN = 'Un compte avec cet email existe déjà'
+const BAD_CREDENTIALS = 'Email ou mot de passe incorrect'
 
 test('SM-15 · email déjà pris : le message s’affiche sous le champ email', async ({
   page,

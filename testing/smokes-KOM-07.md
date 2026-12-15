@@ -274,8 +274,8 @@ s'affiche.
 
 > ✅ **Ce qu'on vérifie :**
 > - Le backend renvoie bien `EMAIL_ALREADY_EXISTS` sur une 2e inscription du même email.
-> - Le message « Un compte avec cet email existe déjà. » apparaît, et sous le champ email,
->   pas en message global.
+> - Le message du backend, « Un compte avec cet email existe déjà », apparaît tel quel,
+>   et sous le champ email, pas en message global.
 > - L'unitaire part du code déjà reçu : seul ce smoke vérifie la couture avec le backend.
 
 Préconditions : un compte déjà créé avec l'email de l'exécution.
@@ -284,8 +284,8 @@ Préconditions : un compte déjà créé avec l'email de l'exécution.
 2. Renseigner « Marc », l'email déjà inscrit, et « motdepasse123 ».
 3. Cliquer sur « Créer un compte ».
 
-Attendu : la page reste sur `/signup`, et « Un compte avec cet email existe déjà. »
-s'affiche sous le champ email.
+Attendu : la page reste sur `/signup`, et « Un compte avec cet email existe déjà »
+s'affiche sous le champ email, dans les termes exacts du backend.
 
 - [ ] Vérifié
 
@@ -295,7 +295,8 @@ s'affiche sous le champ email.
 
 > ✅ **Ce qu'on vérifie :**
 > - Le backend renvoie bien `INVALID_CREDENTIALS` sur un mot de passe faux.
-> - Le message est global au formulaire et ne dit pas quel champ est en cause.
+> - Le message du backend est repris tel quel, global au formulaire, et ne dit pas quel
+>   champ est en cause.
 
 Préconditions : un compte déjà créé avec l'email de l'exécution.
 
@@ -303,7 +304,7 @@ Préconditions : un compte déjà créé avec l'email de l'exécution.
 2. Renseigner l'email inscrit et un mot de passe faux.
 3. Cliquer sur « Me connecter ».
 
-Attendu : la page reste sur `/signin`, « Email ou mot de passe incorrect. » s'affiche en
+Attendu : la page reste sur `/signin`, « Email ou mot de passe incorrect » s'affiche en
 message du formulaire, et aucun message n'apparaît sous un champ en particulier.
 
 - [ ] Vérifié

@@ -40,6 +40,7 @@ function SignIn() {
   const serverError = signInMutation.error
     ? describeAuthError(
         signInMutation.error instanceof ApiError ? signInMutation.error.code : null,
+        signInMutation.error instanceof ApiError ? signInMutation.error.apiMessage : null,
       )
     : null
 
