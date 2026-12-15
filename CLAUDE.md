@@ -6,6 +6,7 @@ Le frontend de Kommit : une application React construite par Vite, qui consomme 
 
 ```
 kommit-frontend-solo/
+├── README.md           # présentation du dépôt, démarrage, crédits de la maquette
 ├── CLAUDE.md           # ce fichier
 ├── .claude/
 │   ├── agents/         # les subagents du workflow de ticket

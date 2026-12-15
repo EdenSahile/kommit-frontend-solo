@@ -13,7 +13,7 @@ Tri effectué selon `docs/testing-strategy.md`. Une ligne par RM, dans l'ordre d
 |---|---|---|---|---|
 | RM1 | L'accueil visiteur affiche le message d'accueil et les 2 boutons du header | 🔴 | Rendu réel dans le navigateur. `tests.md` interdit par ailleurs de tester le rendu statique en unitaire | Manuel (smoke navigateur) |
 | RM2 | Le corps connecté affiche « Quoi de neuf aujourd'hui, {prénom} ? » | 🟢 | La composition de la phrase à partir de `SessionUser.name` est une fonction pure de `logic/`. Son affichage est déjà traversé par le smoke du happy path (RM8, RM12) | Unitaire, test-first |
-| RM15 | Le lien ViDev du footer ouvre `https://www.youtube.com/@videv9858` dans un nouvel onglet | 🔴 | L'ouverture d'un onglet est un comportement du navigateur | Manuel (smoke navigateur) |
+| RM15 | Le lien ViDev du footer ouvre `https://www.youtube.com/@videv9858` dans un nouvel onglet | ⬜ | **Non implémentée, décision du 15/12/2026.** Le pied de page a été retiré des écrans : ce dépôt refait le projet seul, le crédit de la maquette est porté par le `README` et non par l'interface | Sans objet |
 | RM6 | Clic « Créer un compte » → page de signup | 🔴 | Navigation réellement effectuée par React Router | Manuel (smoke navigateur) |
 | RM7 | Clic « Se connecter » → page de signin | 🔴 | Navigation réellement effectuée par React Router | Manuel (smoke navigateur) |
 
@@ -70,6 +70,8 @@ d'inventaire ne lui correspond, et aucun code n'a été inventé pour la combler
 
 ## Récap
 
+> **RM15 est écartée** depuis le 15/12/2026, voir sa ligne ci-dessus. Elle ne compte dans aucun des 3 groupes.
+
 ### Test unitaire automatisé → `unit-test-writer`
 
 - RM2 — composition de la phrase d'accueil connecté à partir du prénom.
@@ -96,7 +98,6 @@ d'inventaire ne lui correspond, et aucun code n'a été inventé pour la combler
 ### Vérification manuelle → `smoke-test-writer`
 
 - RM1 — accueil visiteur : message d'accueil et les 2 boutons du header.
-- RM15 — lien ViDev du footer, ouverture dans un nouvel onglet.
 - RM6 — « Créer un compte » mène à `/signup`.
 - RM7 — « Se connecter » mène à `/signin`.
 - RM16 — double-clic sur le bouton de soumission, une seule requête.

@@ -10,13 +10,6 @@ export const homeTexts = {
   signOut: 'Se déconnecter',
 }
 
-export const footerTexts = {
-  prefix: 'Créé par ',
-  linkLabel: 'ViDev',
-  linkHref: 'https://www.youtube.com/@videv9858',
-  suffix: ' © 2026 Kommit. Tous droits réservés.',
-}
-
 export const logoText = 'Kommit'
 
 export const healthTexts = {

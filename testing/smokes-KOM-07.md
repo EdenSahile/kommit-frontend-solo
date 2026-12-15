@@ -28,7 +28,7 @@ accessible, insensible à la casse.
 |---|---|---|---|
 | RM1 | 🔴 | L'accueil visiteur affiche le message d'accueil et les 2 boutons du header | SM-1 |
 | RM2 | 🟢 | Phrase d'accueil connecté composée à partir du prénom | aucun smoke, couvert en unitaire |
-| RM15 | 🔴 | Le lien ViDev du footer ouvre la chaîne YouTube dans un nouvel onglet | SM-2 |
+| RM15 | ⬜ | Le lien ViDev du footer ouvre la chaîne YouTube dans un nouvel onglet | écartée le 15/12/2026, le pied de page a été retiré |
 | RM6 | 🔴 | Clic « Créer un compte » → page de signup | SM-3 |
 | RM7 | 🔴 | Clic « Se connecter » → page de signin | SM-4 |
 
@@ -50,25 +50,6 @@ Attendu : le titre « Prêt(e) pour ton daily standup ? » et le sous-titre « T
 résultats pour que les jours ne se ressemblent pas. » s'affichent, le header contient les
 boutons « Se connecter » et « Créer un compte », et aucun bouton « Se déconnecter » n'est
 présent.
-
-- [ ] Vérifié
-
----
-
-### SM-2 — RM15 · Lien ViDev du footer : ouverture dans un nouvel onglet
-
-> ✅ **Ce qu'on vérifie :**
-> - Le clic sur « ViDev » dans le pied de page ouvre `https://www.youtube.com/@videv9858`.
-> - L'ouverture se fait dans un **nouvel onglet**, l'onglet de départ reste sur l'accueil.
-> - Cette RM passe par un smoke parce que l'ouverture d'un onglet est un comportement du
->   navigateur, pas une valeur calculée par notre code.
-
-Préconditions : page `/` ouverte.
-
-1. Cliquer sur le lien « ViDev » dans le texte « Créé par ViDev © 2026 Kommit. Tous droits réservés. ».
-
-Attendu : un nouvel onglet s'ouvre sur `https://www.youtube.com/@videv9858`, et l'onglet
-d'origine reste affiché sur `/` sans avoir navigué.
 
 - [ ] Vérifié
 
