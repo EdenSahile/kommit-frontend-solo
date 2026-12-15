@@ -84,7 +84,7 @@ function HomePage() {
 
   return (
     <Layout headerAction={headerAction}>
-      <div className="flex w-full flex-col items-center gap-3 px-6 py-[60px] text-center md:px-[200px]">
+      <div className="flex w-full flex-col items-center gap-3 px-6 py-section text-center md:px-[200px]">
         <h1 className="text-[48px] leading-[57.6px] font-bold text-ink">
           {greeting ? greeting.lead : homeTexts.visitorTitle}
           <span className="text-brand-accent">

@@ -13,6 +13,13 @@ export const SIGN_IN_TOAST = 'Content de te revoir Marc.'
 
 export const API_ORIGIN = 'http://localhost:3000'
 
+/** Retard imposé à une réponse pour que l'état de chargement reste observable.
+ *  C'est l'équivalent du « Slow 3G » que le smoke demande de régler à la main. */
+export const SLOWED_RESPONSE_MS = 3000
+
+/** Sonner referme un toast de lui-même : au-delà, il n'a pas disparu tout seul. */
+export const TOAST_LIFETIME_MS = 15000
+
 // L'inscription écrit une vraie ligne en base : chaque exécution a besoin de son email.
 export const uniqueEmail = (): string =>
   `kom07-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@test.dev`
@@ -59,5 +66,5 @@ export async function signOutThroughHeader(page: Page): Promise<void> {
 
 /** Attend que le toast d'arrivée se soit refermé de lui-même. */
 export async function waitForToastToVanish(page: Page, message: string): Promise<void> {
-  await expect(page.getByText(message)).toBeHidden({ timeout: 15000 })
+  await expect(page.getByText(message)).toBeHidden({ timeout: TOAST_LIFETIME_MS })
 }

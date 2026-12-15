@@ -32,13 +32,13 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--success-bg": "var(--color-success-surface)",
           "--success-text": "var(--color-success)",
           "--success-border": "var(--color-success)",
-          "--border-radius": "8px",
+          "--border-radius": "var(--radius-xl)",
         } as React.CSSProperties
       }
       toastOptions={{
         classNames: {
           toast:
-            "cn-toast flex items-center gap-4 rounded-[8px] border px-6 py-3 text-base font-semibold",
+            "cn-toast flex items-center gap-4 rounded-xl border px-6 py-3 text-base font-semibold",
         },
       }}
       {...props}

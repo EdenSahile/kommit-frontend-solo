@@ -48,7 +48,7 @@ function HealthPage() {
 
   return (
     <Layout>
-      <div className="flex w-full max-w-3xl flex-col gap-8 px-6 py-[60px]">
+      <div className="flex w-full max-w-3xl flex-col gap-8 px-6 py-section">
         <div>
           <h1 className="text-2xl font-semibold text-ink">{healthTexts.title}</h1>
           <p className="text-grey-blue">{healthTexts.subtitle}</p>

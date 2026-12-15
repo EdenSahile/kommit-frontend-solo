@@ -7,6 +7,7 @@ import {
   SIGN_IN_TOAST,
   signOutThroughHeader,
   signUpThroughForm,
+  SLOWED_RESPONSE_MS,
   uniqueEmail,
 } from './helpers'
 
@@ -38,7 +39,7 @@ test('SM-7 · signin en cours : spinner à la place du libellé, état lisible e
   // Le smoke ralentit le réseau dans les outils de développement : ici on retarde la
   // réponse pour que l'état de chargement reste observable.
   await page.route('**/api/auth/sign-in/email', async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 3000))
+    await new Promise((resolve) => setTimeout(resolve, SLOWED_RESPONSE_MS))
     await route.continue()
   })
   await page.goto('/signin')

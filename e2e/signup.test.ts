@@ -4,6 +4,7 @@ import {
   expectConnectedHome,
   fillSignUpForm,
   SIGN_UP_TOAST,
+  SLOWED_RESPONSE_MS,
   uniqueEmail,
 } from './helpers'
 
@@ -15,7 +16,7 @@ test('SM-6 · signup en cours : spinner à la place du libellé, état lisible e
   // Le smoke ralentit le réseau dans les outils de développement : ici on retarde la
   // réponse pour que l'état de chargement reste observable.
   await page.route('**/api/auth/sign-up/email', async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 3000))
+    await new Promise((resolve) => setTimeout(resolve, SLOWED_RESPONSE_MS))
     await route.continue()
   })
   await page.goto('/signup')

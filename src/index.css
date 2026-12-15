@@ -20,6 +20,8 @@
     --color-success-surface: #e0faeb;
     --color-logo: #0f172a;
     --shadow-card: 0px 12px 16px rgba(20, 28, 37, 0.04);
+    /* L'espace vertical d'une section de page : 32px de conteneur + 28px de bloc. */
+    --spacing-section: 60px;
     --font-heading: var(--font-sans);
     --font-sans: 'Inter Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
@@ -55,8 +57,8 @@
     --color-background: var(--background);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-lg: var(--radius);      /* champs et boutons, 4px */
+    --radius-xl: 8px;                /* cartes et toast */
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
@@ -86,7 +88,7 @@
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --radius: 4px;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
