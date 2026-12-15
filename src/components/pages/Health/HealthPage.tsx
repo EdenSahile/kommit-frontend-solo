@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import ConnectionCheck, {
   type ConnectionStatus,
 } from '@/components/pages/Health/ConnectionCheck'
-import PageShell from '@/components/ui/PageShell'
+import Layout from '@/components/ui/Layout'
 import { getDbHealth, getHealth } from '@/lib/api/health'
 import { queryKeys } from '@/lib/api/queryKeys'
 import { healthTexts } from '@/data/home'
@@ -47,7 +47,7 @@ function HealthPage() {
   }
 
   return (
-    <PageShell>
+    <Layout>
       <div className="flex w-full max-w-3xl flex-col gap-8 px-6 py-[60px]">
         <div>
           <h1 className="text-2xl font-semibold text-ink">{healthTexts.title}</h1>
@@ -72,7 +72,7 @@ function HealthPage() {
           />
         </div>
       </div>
-    </PageShell>
+    </Layout>
   )
 }
 

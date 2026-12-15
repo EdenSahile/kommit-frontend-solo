@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import SiteFooter from '@/components/ui/SiteFooter'
 import SiteHeader from '@/components/ui/SiteHeader'
 
-function PageShell({
+function Layout({
   headerAction,
   children,
 }: {
@@ -19,4 +19,4 @@ function PageShell({
   )
 }
 
-export default PageShell
+export default Layout
