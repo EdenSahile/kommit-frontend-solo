@@ -31,6 +31,27 @@ accessible, insensible à la casse.
 | RM15 | ⬜ | Le lien ViDev du footer ouvre la chaîne YouTube dans un nouvel onglet | écartée le 15/12/2026, le pied de page a été retiré |
 | RM6 | 🔴 | Clic « Créer un compte » → page de signup | SM-3 |
 | RM7 | 🔴 | Clic « Se connecter » → page de signin | SM-4 |
+| hors RM | 🔴 | Le logo du header ramène à l'accueil | SM-19 |
+
+---
+
+### SM-19 — hors RM · Le logo du header ramène à l'accueil
+
+> ✅ **Ce qu'on vérifie :**
+> - Depuis n'importe quel écran, un clic sur le logo revient sur `/`.
+> - Ce comportement n'a **aucune règle métier dans le ticket** : c'est un ajout du
+>   15/12/2026, une convention que tout visiteur attend d'un logo de site.
+> - Il passe par un smoke pour la même raison que RM6 et RM7 : la navigation est
+>   réellement effectuée par le routeur, pas calculée par une fonction.
+
+Préconditions : aucune session ouverte.
+
+1. Ouvrir `http://localhost:5173/signup`.
+2. Cliquer sur le logo « Kommit », en haut à gauche du header.
+
+Attendu : l'URL devient `/` et le titre de l'accueil visiteur s'affiche.
+
+- [ ] Vérifié
 
 ---
 

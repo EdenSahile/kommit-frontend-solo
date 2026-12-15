@@ -91,7 +91,13 @@ function HomePage() {
             {greeting ? greeting.accent : homeTexts.visitorTitleAccent}
           </span>
         </h1>
-        <p className="max-w-[544px] text-lg leading-7 text-grey-blue">
+        <p
+          className={cn(
+            'text-lg leading-7 text-grey-blue',
+            // Le brut donne 504px à l'accueil connecté et 544px au visiteur.
+            greeting ? 'max-w-[504px]' : 'max-w-[544px]',
+          )}
+        >
           {greeting ? homeTexts.memberSubtitle : homeTexts.visitorSubtitle}
         </p>
       </div>

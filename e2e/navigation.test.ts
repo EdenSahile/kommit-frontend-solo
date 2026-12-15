@@ -28,9 +28,9 @@ test('SM-4 · « Se connecter » mène à /signin', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Me connecter' })).toBeVisible()
 })
 
-// Hors RM : le ticket ne mentionne pas le logo cliquable, c'est un ajout du 15/12/2026.
+// Transcription de SM-19, hors RM : le ticket ne mentionne pas le logo cliquable.
 
-test('le logo du header ramène à l’accueil depuis n’importe quel écran', async ({
+test('SM-19 · le logo du header ramène à l’accueil', async ({
   page,
 }) => {
   await page.goto('/signup')
