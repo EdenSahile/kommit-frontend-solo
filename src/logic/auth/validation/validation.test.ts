@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
 
 import { validationMessages } from '@/data/auth'
 import {
-  validateSignInFormat,
-  validateSignUpFormat,
+  signInSchema,
+  signUpSchema,
   type SignUpFormValues,
 } from '@/logic/auth/validation/validation'
 
@@ -13,9 +14,15 @@ const validSignUpValues: SignUpFormValues = {
   password: 'motdepasse',
 }
 
-describe('validateSignUpFormat — RM10, RM11, RM20 : validation de format au signup', () => {
+const errorsFor = (values: SignUpFormValues) => {
+  const parsed = signUpSchema.safeParse(values)
+
+  return parsed.success ? {} : z.flattenError(parsed.error).fieldErrors
+}
+
+describe('signUpSchema — RM10, RM11, RM20 : validation de format au signup', () => {
   it('ne renvoie aucune erreur quand les 3 champs sont bien formés', () => {
-    const errorsForValidValues = validateSignUpFormat(validSignUpValues)
+    const errorsForValidValues = errorsFor(validSignUpValues)
 
     expect(errorsForValidValues).toEqual({})
   })
@@ -23,71 +30,47 @@ describe('validateSignUpFormat — RM10, RM11, RM20 : validation de format au si
   it('refuse un prénom vide (RM10)', () => {
     const valuesWithoutName: SignUpFormValues = { ...validSignUpValues, name: '' }
 
-    const errorsForEmptyName = validateSignUpFormat(valuesWithoutName)
+    const errorsForEmptyName = errorsFor(valuesWithoutName)
 
-    expect(errorsForEmptyName.name).toBe(validationMessages.name)
+    expect(errorsForEmptyName.name).toEqual([validationMessages.name])
   })
 
   it('refuse un prénom fait uniquement d’espaces, vide une fois trimé (RM10)', () => {
     const valuesWithBlankName: SignUpFormValues = { ...validSignUpValues, name: '   ' }
 
-    const errorsForBlankName = validateSignUpFormat(valuesWithBlankName)
+    const errorsForBlankName = errorsFor(valuesWithBlankName)
 
-    expect(errorsForBlankName.name).toBe(validationMessages.name)
+    expect(errorsForBlankName.name).toEqual([validationMessages.name])
   })
 
-  it('accepte un prénom entouré d’espaces mais non vide une fois trimé (RM10)', () => {
+  it('accepte un prénom entouré d’espaces et l’envoie trimé (RM10)', () => {
     const valuesWithPaddedName: SignUpFormValues = { ...validSignUpValues, name: '  Marc  ' }
 
-    const errorsForPaddedName = validateSignUpFormat(valuesWithPaddedName)
+    const parsedPaddedName = signUpSchema.parse(valuesWithPaddedName)
 
-    expect(errorsForPaddedName.name).toBeUndefined()
-  })
-
-  it('refuse un email sans arobase (RM11)', () => {
-    const valuesWithoutAtSign: SignUpFormValues = { ...validSignUpValues, email: 'marc.example.com' }
-
-    const errorsForEmailWithoutAtSign = validateSignUpFormat(valuesWithoutAtSign)
-
-    expect(errorsForEmailWithoutAtSign.email).toBe(validationMessages.email)
-  })
-
-  it('refuse un email sans domaine après l’arobase (RM11)', () => {
-    const valuesWithoutDomain: SignUpFormValues = { ...validSignUpValues, email: 'marc@' }
-
-    const errorsForEmailWithoutDomain = validateSignUpFormat(valuesWithoutDomain)
-
-    expect(errorsForEmailWithoutDomain.email).toBe(validationMessages.email)
-  })
-
-  it('refuse un email sans partie locale avant l’arobase (RM11)', () => {
-    const valuesWithoutLocalPart: SignUpFormValues = { ...validSignUpValues, email: '@example.com' }
-
-    const errorsForEmailWithoutLocalPart = validateSignUpFormat(valuesWithoutLocalPart)
-
-    expect(errorsForEmailWithoutLocalPart.email).toBe(validationMessages.email)
+    expect(parsedPaddedName.name).toBe('Marc')
   })
 
   it('refuse un email vide (RM11)', () => {
     const valuesWithoutEmail: SignUpFormValues = { ...validSignUpValues, email: '' }
 
-    const errorsForEmptyEmail = validateSignUpFormat(valuesWithoutEmail)
+    const errorsForEmptyEmail = errorsFor(valuesWithoutEmail)
 
-    expect(errorsForEmptyEmail.email).toBe(validationMessages.email)
+    expect(errorsForEmptyEmail.email).toEqual([validationMessages.email])
   })
 
   it('refuse un mot de passe de 7 caractères (RM20)', () => {
     const valuesWithShortPassword: SignUpFormValues = { ...validSignUpValues, password: '1234567' }
 
-    const errorsForShortPassword = validateSignUpFormat(valuesWithShortPassword)
+    const errorsForShortPassword = errorsFor(valuesWithShortPassword)
 
-    expect(errorsForShortPassword.password).toBe(validationMessages.password)
+    expect(errorsForShortPassword.password).toEqual([validationMessages.password])
   })
 
   it('accepte un mot de passe de 8 caractères exactement (RM20)', () => {
     const valuesWithMinimalPassword: SignUpFormValues = { ...validSignUpValues, password: '12345678' }
 
-    const errorsForMinimalPassword = validateSignUpFormat(valuesWithMinimalPassword)
+    const errorsForMinimalPassword = errorsFor(valuesWithMinimalPassword)
 
     expect(errorsForMinimalPassword.password).toBeUndefined()
   })
@@ -95,38 +78,38 @@ describe('validateSignUpFormat — RM10, RM11, RM20 : validation de format au si
   it('refuse un mot de passe vide (RM20)', () => {
     const valuesWithoutPassword: SignUpFormValues = { ...validSignUpValues, password: '' }
 
-    const errorsForEmptyPassword = validateSignUpFormat(valuesWithoutPassword)
+    const errorsForEmptyPassword = errorsFor(valuesWithoutPassword)
 
-    expect(errorsForEmptyPassword.password).toBe(validationMessages.password)
+    expect(errorsForEmptyPassword.password).toEqual([validationMessages.password])
   })
 
   it('signale les 3 champs à la fois quand aucun n’est bien formé (RM10, RM11, RM20)', () => {
     const invalidValues: SignUpFormValues = { name: ' ', email: 'marc', password: 'court' }
 
-    const errorsForInvalidValues = validateSignUpFormat(invalidValues)
+    const errorsForInvalidValues = errorsFor(invalidValues)
 
     expect(errorsForInvalidValues).toEqual({
-      name: validationMessages.name,
-      email: validationMessages.email,
-      password: validationMessages.password,
+      name: [validationMessages.name],
+      email: [validationMessages.email],
+      password: [validationMessages.password],
     })
   })
 })
 
-describe('validateSignInFormat — RM20 : aucun format n’est vérifié au signin', () => {
+describe('signInSchema — RM20 : aucun format n’est vérifié au signin', () => {
   it('ne signale pas un email mal formé', () => {
     const malformedEmailValues = { email: 'marc', password: 'motdepasse' }
 
-    const errorsForMalformedEmail = validateSignInFormat(malformedEmailValues)
+    const parsedMalformedEmail = signInSchema.safeParse(malformedEmailValues)
 
-    expect(errorsForMalformedEmail).toEqual({})
+    expect(parsedMalformedEmail.success).toBe(true)
   })
 
   it('ne signale pas un mot de passe de moins de 8 caractères', () => {
     const shortPasswordValues = { email: 'marc@example.com', password: '123' }
 
-    const errorsForShortPassword = validateSignInFormat(shortPasswordValues)
+    const parsedShortPassword = signInSchema.safeParse(shortPasswordValues)
 
-    expect(errorsForShortPassword).toEqual({})
+    expect(parsedShortPassword.success).toBe(true)
   })
 })

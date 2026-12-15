@@ -29,7 +29,7 @@ Tri effectué selon `docs/testing-strategy.md`. Une ligne par RM, dans l'ordre d
 | RM | Ce qu'on vérifie | Testable unitaire ? | Pourquoi | Comment |
 |---|---|---|---|---|
 | RM10, RM11, RM20 | Prénom trimé non vide, email bien formé, mot de passe ≥ 8 caractères ; aucun format vérifié au signin | 🟢 | Validation client, c'est l'exemple canonique du 🟢 dans la doctrine | Unitaire, test-first |
-| RM30 | Les erreurs de format apparaissent à la 1re soumission, puis se mettent à jour pendant la saisie | 🟢 | C'est une décision d'affichage calculable : (déjà soumis ?, valeur courante) → quel champ est en erreur. Le dessin de l'erreur à l'écran est porté par les smokes de format | Unitaire, test-first |
+| RM30 | Les erreurs de format apparaissent à la 1re soumission, puis se mettent à jour pendant la saisie | 🔴 | Depuis l'arrivée de react-hook-form, ce comportement est son `mode: 'onSubmit'` + `reValidateMode: 'onChange'`. `tests.md` interdit de tester le câblage react-hook-form | Manuel (smoke navigateur) |
 
 ### État de chargement pendant l'appel
 
@@ -75,7 +75,6 @@ d'inventaire ne lui correspond, et aucun code n'a été inventé pour la combler
 - RM2 — composition de la phrase d'accueil connecté à partir du prénom.
 - RM33 — activation du bouton de signup selon les champs requis, prénom trimé.
 - RM10, RM11, RM20 — validation de format au signup ; aucune validation au signin.
-- RM30 — quand une erreur de format est affichée (1re soumission, puis saisie).
 - RM9, RM13 — mapping `EMAIL_ALREADY_EXISTS` / `INVALID_CREDENTIALS` vers message et cible.
 - RM3, RM4 — choix du libellé de toast selon l'action réalisée.
 
@@ -96,6 +95,7 @@ d'inventaire ne lui correspond, et aucun code n'a été inventé pour la combler
 - RM6 — « Créer un compte » mène à `/signup`.
 - RM7 — « Se connecter » mène à `/signin`.
 - RM16 — double-clic sur le bouton de soumission, une seule requête.
+- RM30 — erreurs de format à la 1re soumission, puis mises à jour pendant la saisie.
 - RM8, RM12 — signup puis signin réussis, retour sur l'accueil connecté.
 - RM24, RM25 — absence de toast au rechargement, au retour navigateur, et sur session persistée.
 - RM5 — déconnexion, sans modale ni toast.

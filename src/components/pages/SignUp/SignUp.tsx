@@ -1,5 +1,6 @@
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useState, type FormEvent } from 'react'
+import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 
 import AuthCard from '@/components/ui/AuthCard'
@@ -13,16 +14,12 @@ import { signUp } from '@/lib/api/auth'
 import { ApiError } from '@/lib/api/client'
 import { queryKeys } from '@/lib/api/queryKeys'
 import { describeAuthError } from '@/logic/auth/apiError/apiError'
-import { visibleFormatErrors } from '@/logic/auth/formatErrorDisplay/formatErrorDisplay'
 import { isSignUpSubmitDisabled } from '@/logic/auth/submit/submit'
-import { validateSignUpFormat } from '@/logic/auth/validation/validation'
+import { signUpSchema, type SignUpFormValues } from '@/logic/auth/validation/validation'
 
 function SignUp() {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
-
-  const [values, setValues] = useState({ name: '', email: '', password: '' })
-  const [hasSubmittedOnce, setHasSubmittedOnce] = useState(false)
 
   const signUpMutation = useMutation({
     mutationFn: signUp,
@@ -32,8 +29,16 @@ function SignUp() {
     },
   })
 
-  const formatErrors = validateSignUpFormat(values)
-  const shownFormatErrors = visibleFormatErrors(formatErrors, hasSubmittedOnce)
+  // Les erreurs de format apparaissent à la 1re soumission, puis se corrigent pendant
+  // la saisie (RM30).
+  const { register, handleSubmit, watch, formState } = useForm<SignUpFormValues>({
+    resolver: zodResolver(signUpSchema),
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
+    defaultValues: { name: '', email: '', password: '' },
+  })
+
+  const values = watch()
 
   const serverError = signUpMutation.error
     ? describeAuthError(
@@ -42,21 +47,12 @@ function SignUp() {
     : null
 
   const emailError =
-    shownFormatErrors.email ??
+    formState.errors.email?.message ??
     (serverError?.target === 'email' ? serverError.message : undefined)
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setHasSubmittedOnce(true)
-
-    if (Object.keys(formatErrors).length > 0) return
-
-    signUpMutation.mutate({ ...values, name: values.name.trim() })
-  }
-
-  const setField = (field: keyof typeof values) => (value: string) => {
+  // La saisie efface le message du serveur : il portait l'état d'une requête périmée.
+  const clearServerError = () => {
     if (signUpMutation.isError) signUpMutation.reset()
-    setValues((current) => ({ ...current, [field]: value }))
   }
 
   return (
@@ -76,14 +72,16 @@ function SignUp() {
         footerLink={signUpTexts.footerLink}
         footerTo="/signin"
       >
-        <form className="flex w-full flex-col items-center gap-8" onSubmit={handleSubmit}>
+        <form
+          className="flex w-full flex-col items-center gap-8"
+          onSubmit={handleSubmit((submitted) => signUpMutation.mutate(submitted))}
+        >
           <TextField
             id="signup-name"
             autoComplete="given-name"
             label={signUpTexts.fields.name.label}
-            value={values.name}
-            error={shownFormatErrors.name}
-            onChange={(event) => setField('name')(event.target.value)}
+            error={formState.errors.name?.message}
+            {...register('name', { onChange: clearServerError })}
           />
           <TextField
             id="signup-email"
@@ -91,18 +89,16 @@ function SignUp() {
             autoComplete="email"
             label={signUpTexts.fields.email.label}
             placeholder={signUpTexts.fields.email.placeholder}
-            value={values.email}
             error={emailError}
-            onChange={(event) => setField('email')(event.target.value)}
+            {...register('email', { onChange: clearServerError })}
           />
           <TextField
             id="signup-password"
             type="password"
             autoComplete="new-password"
             label={signUpTexts.fields.password.label}
-            value={values.password}
-            error={shownFormatErrors.password}
-            onChange={(event) => setField('password')(event.target.value)}
+            error={formState.errors.password?.message}
+            {...register('password', { onChange: clearServerError })}
           />
           {serverError?.target === 'form' ? (
             <p role="alert" className="w-full text-xs text-warning">

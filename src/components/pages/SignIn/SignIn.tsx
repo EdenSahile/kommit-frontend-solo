@@ -1,5 +1,6 @@
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useState, type FormEvent } from 'react'
+import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 
 import AuthCard from '@/components/ui/AuthCard'
@@ -14,12 +15,11 @@ import { ApiError } from '@/lib/api/client'
 import { queryKeys } from '@/lib/api/queryKeys'
 import { describeAuthError } from '@/logic/auth/apiError/apiError'
 import { isSignInSubmitDisabled } from '@/logic/auth/submit/submit'
+import { signInSchema, type SignInFormValues } from '@/logic/auth/validation/validation'
 
 function SignIn() {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
-
-  const [values, setValues] = useState({ email: '', password: '' })
 
   const signInMutation = useMutation({
     mutationFn: signIn,
@@ -29,6 +29,13 @@ function SignIn() {
     },
   })
 
+  const { register, handleSubmit, watch } = useForm<SignInFormValues>({
+    resolver: zodResolver(signInSchema),
+    defaultValues: { email: '', password: '' },
+  })
+
+  const values = watch()
+
   // Aucun format n'est vérifié au signin (RM20) : seul le serveur tranche (RM13).
   const serverError = signInMutation.error
     ? describeAuthError(
@@ -36,14 +43,8 @@ function SignIn() {
       )
     : null
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    signInMutation.mutate(values)
-  }
-
-  const setField = (field: keyof typeof values) => (value: string) => {
+  const clearServerError = () => {
     if (signInMutation.isError) signInMutation.reset()
-    setValues((current) => ({ ...current, [field]: value }))
   }
 
   return (
@@ -60,23 +61,24 @@ function SignIn() {
         footerLink={signInTexts.footerLink}
         footerTo="/signup"
       >
-        <form className="flex w-full flex-col items-center gap-8" onSubmit={handleSubmit}>
+        <form
+          className="flex w-full flex-col items-center gap-8"
+          onSubmit={handleSubmit((submitted) => signInMutation.mutate(submitted))}
+        >
           <TextField
             id="signin-email"
             type="email"
             autoComplete="email"
             label={signInTexts.fields.email.label}
             placeholder={signInTexts.fields.email.placeholder}
-            value={values.email}
-            onChange={(event) => setField('email')(event.target.value)}
+            {...register('email', { onChange: clearServerError })}
           />
           <TextField
             id="signin-password"
             type="password"
             autoComplete="current-password"
             label={signInTexts.fields.password.label}
-            value={values.password}
-            onChange={(event) => setField('password')(event.target.value)}
+            {...register('password', { onChange: clearServerError })}
           />
           {serverError ? (
             <p role="alert" className="w-full text-xs text-warning">

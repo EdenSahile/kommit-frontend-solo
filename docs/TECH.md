@@ -13,6 +13,8 @@ déclarées dans `package.json`.
 - Lucide 1.88.0
 - TanStack Query 5.108.5
 - React Router 8.5.3
+- Zod 4.6.7 (la validation des formulaires)
+- React Hook Form 7.93.0 (avec @hookform/resolvers 7.0.20)
 - Sonner 2.0.8 (les toasts, via shadcn/ui)
 - Inter Variable 5.3.2 (la police de la maquette)
 - ESLint 10.17.0 (avec typescript-eslint 8.75.0)
@@ -28,7 +30,7 @@ déclarées dans `package.json`.
 Ces briques appartiennent à la stack cible et attendent leur ticket. Elles ne sont
 disponibles ni dans `package.json`, ni dans `node_modules`.
 
-- Zod
+- (aucune pour l'instant)
 
 ## Infra
 

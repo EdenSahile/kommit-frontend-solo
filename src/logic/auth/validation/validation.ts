@@ -1,46 +1,28 @@
+import { z } from 'zod'
+
 import { validationMessages } from '@/data/auth'
-
-export type SignUpFormValues = {
-  name: string
-  email: string
-  password: string
-}
-
-export type SignInFormValues = {
-  email: string
-  password: string
-}
-
-export type SignUpFieldName = 'name' | 'email' | 'password'
-export type SignInFieldName = 'email' | 'password'
-
-export type SignUpFormatErrors = Partial<Record<SignUpFieldName, string>>
-export type SignInFormatErrors = Partial<Record<SignInFieldName, string>>
 
 const MINIMUM_PASSWORD_LENGTH = 8
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+/** Les 3 critères vérifiés à la soumission du signup (RM10, RM11, RM20).
+ *  `trim()` s'applique avant `min(1)` : un prénom fait d'espaces est donc refusé,
+ *  et un prénom entouré d'espaces part au serveur sans eux. */
+export const signUpSchema = z.object({
+  name: z.string().trim().min(1, validationMessages.name),
+  email: z.email(validationMessages.email),
+  password: z.string().min(MINIMUM_PASSWORD_LENGTH, validationMessages.password),
+})
 
-export function validateSignUpFormat(values: SignUpFormValues): SignUpFormatErrors {
-  const errors: SignUpFormatErrors = {}
+/** Le signin ne vérifie aucun format (RM20) : des identifiants faux sont signalés par
+ *  le serveur (RM13), et le bouton grisé suffit à bloquer les champs vides (RM32).
+ *  Le schéma existe quand même pour que les 2 formulaires aient la même forme. */
+export const signInSchema = z.object({
+  email: z.string(),
+  password: z.string(),
+})
 
-  if (values.name.trim() === '') {
-    errors.name = validationMessages.name
-  }
+export type SignUpFormValues = z.input<typeof signUpSchema>
+export type SignInFormValues = z.input<typeof signInSchema>
 
-  if (!emailPattern.test(values.email)) {
-    errors.email = validationMessages.email
-  }
-
-  if (values.password.length < MINIMUM_PASSWORD_LENGTH) {
-    errors.password = validationMessages.password
-  }
-
-  return errors
-}
-
-// Le signin ne vérifie aucun format : des identifiants faux sont signalés par le serveur
-// (RM13), et le bouton grisé suffit à bloquer le cas des champs vides (RM32).
-export function validateSignInFormat(_values: SignInFormValues): SignInFormatErrors {
-  return {}
-}
+export type SignUpFieldName = keyof SignUpFormValues
+export type SignInFieldName = keyof SignInFormValues

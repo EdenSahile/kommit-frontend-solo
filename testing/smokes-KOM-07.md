@@ -148,7 +148,31 @@ aucun message d'erreur).
 | RM | Inventaire | Ce qu'on vérifie | Scénario |
 |---|---|---|---|
 | RM10, RM11, RM20 | 🟢 | Prénom trimé non vide, email bien formé, mot de passe ≥ 8 ; aucun format au signin | aucun smoke, couvert en unitaire |
-| RM30 | 🟢 | Quand les erreurs de format apparaissent et se mettent à jour | aucun smoke, couvert en unitaire |
+| RM30 | 🔴 | Quand les erreurs de format apparaissent et se mettent à jour | SM-14 |
+
+### SM-14 — RM30 · Les erreurs de format n'apparaissent qu'à la 1re soumission, puis suivent la saisie
+
+> ✅ **Ce qu'on vérifie :**
+> - Un formulaire mal rempli n'affiche aucune erreur tant qu'il n'a pas été soumis.
+> - La 1re soumission fait apparaître les erreurs des champs fautifs.
+> - La saisie suivante met l'erreur à jour sans attendre une 2e soumission.
+> - Cette RM passe par un smoke parce que le comportement est celui de react-hook-form,
+>   que `tests.md` interdit de tester en unitaire.
+
+Préconditions : aucune session ouverte.
+
+1. Ouvrir `http://localhost:5173/signup`.
+2. Saisir « Marc » dans « prénom », « marc@example.com » dans « email », « court » dans
+   « mot de passe ».
+3. Constater qu'aucun message d'erreur n'est affiché.
+4. Cliquer sur « Créer un compte ».
+5. Compléter le mot de passe jusqu'à 8 caractères, sans soumettre à nouveau.
+
+Attendu : à l'étape 3 aucun message n'est visible ; à l'étape 4 le message « Le mot de
+passe doit contenir au moins 8 caractères. » apparaît sous le champ mot de passe ; à
+l'étape 5 ce message disparaît sans nouvelle soumission.
+
+- [ ] Vérifié
 
 ---
 
