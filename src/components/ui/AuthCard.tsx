@@ -18,10 +18,10 @@ function AuthCard({
   children: ReactNode
 }) {
   return (
-    <div className="flex w-full max-w-[400px] flex-col items-center px-4 py-8">
+    <div className="flex w-full flex-col items-center px-4 py-8">
       {/* --card-spacing porte le padding de 33px de la maquette, que Card répartit
           lui-même sur ses 4 côtés et sur ceux de ses sections. */}
-      <Card className="w-full gap-8 rounded-[8px] border border-[rgba(194,198,214,0.15)] bg-white shadow-card ring-0 [--card-spacing:33px]">
+      <Card className="w-full max-w-[400px] min-h-[479px] gap-8 rounded-[8px] border border-[rgba(194,198,214,0.15)] bg-white shadow-card ring-0 [--card-spacing:33px]">
         <CardHeader>
           {/* CardTitle rendrait un div : le titre de la carte est le titre principal
               de l'écran, il doit rester un h1. */}

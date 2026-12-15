@@ -66,6 +66,9 @@ function SignInForm() {
         label={signInTexts.fields.password.label}
         {...register('password', { onChange: clearServerError })}
       />
+      {/* Le signin a 1 champ de moins que le signup : la maquette réserve sa place pour
+          que les 2 cartes gardent la même hauteur. */}
+      <div className="h-[65px] w-full shrink-0" />
       {serverError ? (
         <p role="alert" className="w-full text-xs text-warning">
           {serverError.message}
