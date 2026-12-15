@@ -17,7 +17,7 @@ import { describeAuthError } from '@/logic/auth/apiError/apiError'
 import { isSignUpSubmitDisabled } from '@/logic/auth/submit/submit'
 import { signUpSchema, type SignUpFormValues } from '@/logic/auth/validation/validation'
 
-function SignUp() {
+function SignUpPage() {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
 
@@ -125,4 +125,4 @@ function SignUp() {
   )
 }
 
-export default SignUp
+export default SignUpPage

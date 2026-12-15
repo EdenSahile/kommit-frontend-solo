@@ -17,7 +17,7 @@ import { describeAuthError } from '@/logic/auth/apiError/apiError'
 import { isSignInSubmitDisabled } from '@/logic/auth/submit/submit'
 import { signInSchema, type SignInFormValues } from '@/logic/auth/validation/validation'
 
-function SignIn() {
+function SignInPage() {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
 
@@ -105,4 +105,4 @@ function SignIn() {
   )
 }
 
-export default SignIn
+export default SignInPage

@@ -8,7 +8,7 @@ import { getDbHealth, getHealth } from '@/lib/api/health'
 import { queryKeys } from '@/lib/api/queryKeys'
 import { healthTexts } from '@/data/home'
 
-function Health() {
+function HealthPage() {
   const serverCheck = useQuery({
     queryKey: queryKeys.health,
     queryFn: getHealth,
@@ -76,4 +76,4 @@ function Health() {
   )
 }
 
-export default Health
+export default HealthPage

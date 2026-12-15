@@ -14,7 +14,7 @@ import { composeGreeting } from '@/logic/greeting/greeting'
 
 export type HomeArrivalState = { arrivalAction: AuthAction } | null
 
-function Home() {
+function HomePage() {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const location = useLocation()
@@ -97,4 +97,4 @@ function Home() {
   )
 }
 
-export default Home
+export default HomePage

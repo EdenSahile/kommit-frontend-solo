@@ -12,6 +12,10 @@ Comment on organise les fichiers dans le projet — valable **partout**.
 
 **Un fichier qui exporte un composant React est en PascalCase**, au nom exact du composant : `Navbar.tsx`, `PageHeading.tsx`, `TextField.tsx`. Le fichier et le composant portent le même nom, toujours.
 
+**Le composant d'écran prend le suffixe `Page`** : `components/pages/Home/HomePage.tsx`, et non `Home/Home.tsx`. Le dossier, lui, ne le prend pas : il garde le nom de l'écran seul. Les morceaux propres à cet écran n'en portent pas non plus, ils suivent la règle PascalCase ordinaire (`ConnectionCheck.tsx`).
+
+**Pourquoi :** un dossier d'écran contient la page et tous ses morceaux. Sans le suffixe, `Health/Health.tsx` et `Health/ConnectionCheck.tsx` se ressemblent, et il faut ouvrir les fichiers pour savoir lequel la route monte. Le suffixe répond depuis la liste des noms. La répétition avec le dossier est assumée ici, pour cette seule raison.
+
 **Tout le reste est en camelCase**, sans point ni tiret : `queryKeys.ts`, `validation.ts`, `format.ts`. Vaut pour `logic/`, `lib/`, `data/` et `types/`.
 
 **Exception assumée : les composants générés par shadcn restent en kebab-case** (`alert-dialog.tsx`, `card.tsx`, `sonner.tsx`). C'est la convention de la CLI, qui les régénère sous ce nom. **Ne pas les renommer** : la prochaine commande `shadcn add` recréerait le fichier en kebab-case à côté du tien. Un composant écrit à la main dans `components/ui/`, lui, suit la règle PascalCase.
