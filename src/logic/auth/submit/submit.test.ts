@@ -46,6 +46,18 @@ describe('isSignUpSubmitDisabled — RM33 : « Créer un compte » grisé tant q
     expect(isSignUpSubmitDisabled(valuesWithoutPassword, false)).toBe(true)
   })
 
+  it('grise le bouton quand l’email n’est fait que d’espaces (RM32)', () => {
+    const valuesWithBlankEmail: SignUpFormValues = { ...filledSignUpValues, email: '   ' }
+
+    expect(isSignUpSubmitDisabled(valuesWithBlankEmail, false)).toBe(true)
+  })
+
+  it('grise le bouton quand le mot de passe n’est fait que d’espaces (RM32)', () => {
+    const valuesWithBlankPassword: SignUpFormValues = { ...filledSignUpValues, password: '   ' }
+
+    expect(isSignUpSubmitDisabled(valuesWithBlankPassword, false)).toBe(true)
+  })
+
   it('garde le bouton actif sur un email mal formé, le format n’étant pas son affaire', () => {
     const valuesWithMalformedEmail: SignUpFormValues = { ...filledSignUpValues, email: 'marc' }
 
@@ -78,6 +90,18 @@ describe('isSignInSubmitDisabled — RM32 : « Me connecter » grisé tant que l
     const valuesWithoutEmail: SignInFormValues = { ...filledSignInValues, email: '' }
 
     expect(isSignInSubmitDisabled(valuesWithoutEmail, false)).toBe(true)
+  })
+
+  it('grise le bouton quand l’email n’est fait que d’espaces (RM32)', () => {
+    const valuesWithBlankEmail: SignInFormValues = { ...filledSignInValues, email: '   ' }
+
+    expect(isSignInSubmitDisabled(valuesWithBlankEmail, false)).toBe(true)
+  })
+
+  it('grise le bouton quand le mot de passe n’est fait que d’espaces (RM32)', () => {
+    const valuesWithBlankPassword: SignInFormValues = { ...filledSignInValues, password: '   ' }
+
+    expect(isSignInSubmitDisabled(valuesWithBlankPassword, false)).toBe(true)
   })
 
   it('grise le bouton pendant que la requête est en vol, champs remplis (RM17)', () => {

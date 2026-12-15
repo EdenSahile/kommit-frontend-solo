@@ -42,7 +42,7 @@ Tri effectué selon `docs/testing-strategy.md`. Une ligne par RM, dans l'ordre d
 
 | RM | Ce qu'on vérifie | Testable unitaire ? | Pourquoi | Comment |
 |---|---|---|---|---|
-| RM9, RM13 | Le message et sa cible sont choisis d'après `ApiError['code']` : `EMAIL_ALREADY_EXISTS` → message sous le champ email, `INVALID_CREDENTIALS` → message global générique | 🟢 | Mapping d'un code d'erreur vers un message affiché. Les 2 codes sont déclarés dans `src/types/apiContract.ts` (`AuthErrorCode`), la chaîne n'est donc pas devinée. Que le back renvoie bien ce code est une RM backend, pas une RM front | Unitaire, test-first |
+| RM9, RM13 | Le message et sa cible sont choisis d'après `ApiError['code']` : `EMAIL_ALREADY_EXISTS` → message sous le champ email, `INVALID_CREDENTIALS` → message global générique | 🟠 | Le choix du message d'après le code est à nous (🟢). Mais l'unitaire part du code déjà reçu : il ne prouve pas que le back envoie bien `EMAIL_ALREADY_EXISTS` et `INVALID_CREDENTIALS`, ni que le message atterrit au bon endroit à l'écran | Unitaire (mapping) + smoke manuel |
 
 ### Succès et toast d'arrivée
 
@@ -75,7 +75,6 @@ d'inventaire ne lui correspond, et aucun code n'a été inventé pour la combler
 - RM2 — composition de la phrase d'accueil connecté à partir du prénom.
 - RM33 — activation du bouton de signup selon les champs requis, prénom trimé.
 - RM10, RM11, RM20 — validation de format au signup ; aucune validation au signin.
-- RM9, RM13 — mapping `EMAIL_ALREADY_EXISTS` / `INVALID_CREDENTIALS` vers message et cible.
 - RM3, RM4 — choix du libellé de toast selon l'action réalisée.
 
 ### Couverture partielle (🟠 : unitaire **+** smoke manuel)
@@ -83,6 +82,10 @@ d'inventaire ne lui correspond, et aucun code n'a été inventé pour la combler
 - **RM32** — unitaire : la décision d'activation du bouton de signin sur champs vides.
   Smoke à faire : sur `/signin`, champs laissés vides, cliquer sur « Me connecter » et
   vérifier dans l'onglet Réseau qu'aucune requête ne part.
+- **RM9, RM13** — unitaire : le mapping d'un code vers son message et sa cible.
+  Smoke à faire : contre le vrai backend, une inscription sur un email déjà pris affiche
+  « Un compte avec cet email existe déjà. » sous le champ email, et une connexion avec un
+  mauvais mot de passe affiche le message générique du formulaire.
 - **RM17** — unitaire : la décision « bouton désactivé tant que la requête est en vol ».
   Smoke à faire : soumettre un signup et un signin, vérifier que le libellé laisse place au
   spinner et que « Création du compte en cours » / « Connexion en cours » est lisible par
