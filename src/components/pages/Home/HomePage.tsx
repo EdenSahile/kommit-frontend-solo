@@ -4,6 +4,8 @@ import { useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 
+import { cn } from 'cn'
+
 import { Button, buttonVariants } from '@/components/ui/button'
 import Layout from '@/components/ui/Layout'
 import { homeTexts } from '@/data/home'
@@ -64,11 +66,11 @@ function HomePage() {
     <>
       <Link
         to="/signin"
-        className={buttonVariants({ variant: 'brandOutline', size: 'nav' })}
+        className={cn(buttonVariants({ variant: 'brandOutline', size: 'nav' }))}
       >
         {homeTexts.signIn}
       </Link>
-      <Link to="/signup" className={buttonVariants({ variant: 'brand', size: 'nav' })}>
+      <Link to="/signup" className={cn(buttonVariants({ variant: 'brand', size: 'nav' }))}>
         {homeTexts.signUp}
       </Link>
     </>

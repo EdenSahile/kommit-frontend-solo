@@ -38,7 +38,7 @@ const buttonVariants = cva(
         nav: "h-auto rounded-[4px] px-4 py-3 text-base font-semibold leading-6",
         navIcon:
           "h-auto gap-2 rounded-lg py-3 pr-3 pl-4 text-base font-semibold leading-6 [&_svg:not([class*='size-'])]:size-6",
-        auth: "h-[43px] w-full rounded-[4px] text-sm font-bold tracking-[-0.35px] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]",
+        auth: "h-[43px] w-full rounded-[4px] border-transparent text-sm font-bold tracking-[-0.35px] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]",
       },
     },
     defaultVariants: {
