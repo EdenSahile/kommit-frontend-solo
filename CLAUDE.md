@@ -37,6 +37,7 @@ kommit-frontend-solo/
 │   ├── components/
 │   │   ├── ui/         # les composants génériques, dont ceux générés par shadcn
 │   │   └── pages/      # un dossier par écran, avec ses morceaux spécifiques
+│   │       ├── Health/     # l'état des connexions au backend
 │   │       ├── Home/       # l'accueil, visiteur ou connecté
 │   │       ├── SignIn/     # la page de connexion
 │   │       └── SignUp/     # la page d'inscription

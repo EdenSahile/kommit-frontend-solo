@@ -18,3 +18,14 @@ export const footerTexts = {
 }
 
 export const logoText = 'Kommit'
+
+export const healthTexts = {
+  title: 'État des connexions',
+  subtitle: 'Vérifie que le front joint bien le serveur et sa base de données.',
+  checkServer: 'Vérifier le serveur',
+  checkDatabase: 'Vérifier la base de données',
+  serverUnreachable: 'Serveur injoignable',
+  databaseUnreachable: 'Base injoignable',
+  serverOk: (uptimeInSeconds: number) => `Serveur OK, en ligne depuis ${uptimeInSeconds} s`,
+  databaseOk: (latencyInMs: number) => `Base OK, ${latencyInMs} ms`,
+}
