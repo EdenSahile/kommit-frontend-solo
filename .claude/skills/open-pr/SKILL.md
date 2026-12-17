@@ -18,8 +18,8 @@ Le skill s'arrête là. Il ne merge pas, et **ne touche pas au ticket Notion** :
 ## Étapes
 
 1. **Vérifier le point de départ.** `git status` et branche courante. S'il reste des changements non commités, le signaler et demander, sans commiter à la place de l'utilisateur.
-2. **Passer le verrou.** `pnpm lint`, puis `pnpm build` (typecheck via `tsc -b` + build Vite), puis `pnpm test:run` (Vitest, les tests unitaires colocalisés).
-   - **Script absent du `package.json`** (`Command "test:run" not found`) : sauter l'étape et le signaler dans le corps de la PR. Un outil pas encore installé n'est pas un verrou en échec.
+2. **Passer le verrou.** `pnpm lint`, puis `pnpm build` (typecheck via `tsc -b` + build Vite), puis `pnpm test` (Vitest, les tests unitaires colocalisés).
+   - **Script absent du `package.json`** (`Command "test" not found`) : sauter l'étape et le signaler dans le corps de la PR. Un outil pas encore installé n'est pas un verrou en échec.
    - **Script présent mais rouge** : s'arrêter, rien n'est poussé.
 3. **Pousser.** `git push -u origin <branche>`.
 4. **Ouvrir la PR.** `gh pr create --base dev --head <branche>`, titre clair et corps dérivé des commits de la branche. Afficher l'URL.
