@@ -27,7 +27,10 @@ d=json.load(sys.stdin)
 cmd=(d.get("tool_input") or {}).get("command","")
 r=d.get("tool_response");s=r.get("stdout","") if isinstance(r,dict) else str(r)
 m=re.search(r"https://github\.com/([^/\s]+/[^/\s]+)/pull/\d+",s)
-kind="create" if "gh pr create" in cmd else ("push" if re.search(r"\bgit\s+push\b",cmd) else "no")
+# `gh pr create` ne compte que si une URL de PR a vraiment ete affichee : le texte
+# de la commande inclut les heredocs, donc un message de commit qui cite la commande
+# suffirait sinon a faire passer un `git push` pour une creation de PR.
+kind="create" if ("gh pr create" in cmd and m) else ("push" if re.search(r"\bgit\s+push\b",cmd) else "no")
 print(kind, m.group(0) if m else "-", m.group(1) if m else "-", d.get("cwd","-"))')
 [ "$kind" = no ] && exit 0
 cd "$cwd" || exit 1
