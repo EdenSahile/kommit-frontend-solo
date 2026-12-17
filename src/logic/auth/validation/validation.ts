@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import { validationMessages } from '@/data/auth'
 
-const MINIMUM_PASSWORD_LENGTH = 8
+const MINIMUM_PASSWORD_LENGTH = 6
 
 /** Les 3 critères vérifiés à la soumission du signup (RM10, RM11, RM20).
  *  `trim()` s'applique avant `min(1)` : un prénom fait d'espaces est donc refusé,
