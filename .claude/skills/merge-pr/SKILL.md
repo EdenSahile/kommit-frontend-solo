@@ -10,15 +10,15 @@ description: Merge la PR de la branche courante, puis passe le ticket Notion de 
 
 ## Sortie
 
-- La **confirmation du merge**, sous forme de l'**URL de la PR** — qui mène vers l'écran de confirmation du merge.
+- La **confirmation du merge**, sous forme de l'**URL de la PR** : elle mène vers l'écran de confirmation du merge.
 - La **confirmation que le ticket est passé en `TO TEST`**.
 
 ---
 
-## Base Notion (autonome — ne dépend d'aucun autre skill)
+## Base Notion (autonome, ne dépend d'aucun autre skill)
 
 - **Base** : Backlog Général (⚡️ Sprint Board en est une vue)
-- **Data Source ID** : `<TON_DATA_SOURCE_ID>` (à remplacer par l'ID de ta base Notion)
+- **Data Source ID** : `940e3935-5d30-8345-a3b6-07e29e0010cb`
 - **Propriété ID ticket** : `Ticket ID` (texte, ex. `KOM-07`)
 - **Propriété statut** : `Agile Statut` → option cible `TO TEST`
 
@@ -52,4 +52,4 @@ Si une étape est sautée (ticket introuvable…), le dire explicitement sur la 
 - ❌ Enchaîner sur une 2e PR dans la foulée.
 - ❌ Forcer un merge sur une PR avec conflits ou checks rouges.
 - ❌ Passer le ticket en `DONE` : rien n'est validé, il va en `TO TEST`.
-- ❌ Bloquer toute la commande si le ticket est introuvable — le merge prime, signaler et finir.
+- ❌ Bloquer toute la commande si le ticket est introuvable : le merge prime, signaler et finir.

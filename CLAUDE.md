@@ -56,6 +56,7 @@ kommit-frontend-solo/
 ├── components.json     # la config de la CLI shadcn
 ├── eslint.config.js    # les règles ESLint, lancées par le script lint
 ├── playwright.config.ts # les parcours e2e, leur serveur et leur navigateur
+├── vercel.json         # le build Vercel et la réécriture SPA, prioritaires sur le dashboard
 ├── vite.config.ts      # plugins Vite, alias @/ et configuration de Vitest
 ├── tsconfig*.json      # tsconfig.json référence app et node
 ├── pnpm-workspace.yaml # les versions acceptées sous le seuil d'âge de pnpm
