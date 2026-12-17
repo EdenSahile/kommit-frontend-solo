@@ -22,8 +22,7 @@ Le backend doit tourner en parallèle pour que l'authentification fonctionne.
 | `pnpm dev` | le serveur de développement |
 | `pnpm build` | le typecheck puis le build de production |
 | `pnpm lint` | ESLint sur tout le dépôt |
-| `pnpm test` | les tests unitaires, en mode surveillance |
-| `pnpm test:run` | les tests unitaires, une fois |
+| `pnpm test` | les tests unitaires, en surveillance dans un terminal, une seule passe ailleurs |
 | `pnpm test:e2e` | les parcours Playwright |
 | `pnpm test:e2e:headed` | les mêmes, dans une fenêtre visible et au ralenti |
 
