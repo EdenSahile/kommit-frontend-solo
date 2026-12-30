@@ -38,7 +38,8 @@ kommit-frontend-solo/
 │   │       └── SignUp/     # la page d'inscription
 │   ├── logic/          # la logique métier, en fonctions pures sans React
 │   │   ├── auth/           # validation, activation des boutons, erreurs, toast
-│   │   └── greeting/       # la phrase d'accueil de l'utilisateur connecté
+│   │   ├── greeting/       # la phrase d'accueil de l'utilisateur connecté
+│   │   └── serverStatus/   # l'état du backend déduit de l'appel à /health
 │   ├── data/           # le contenu statique des écrans (textes, libellés)
 │   ├── assets/         # les images utilisées au runtime
 │   ├── lib/
