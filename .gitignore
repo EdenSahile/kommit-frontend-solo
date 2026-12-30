@@ -21,6 +21,9 @@ logs/
 # Notes de session : lues une fois puis périmées, rien à versionner
 handoffs/
 
+# Extractions Figma : les maquettes viennent de ViDev, on ne les rediffuse pas
+maquettes/
+
 # Artefacts d'outillage
 .playwright-mcp/
 test-results/
