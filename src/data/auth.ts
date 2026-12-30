@@ -6,7 +6,7 @@ export const signUpTexts = {
   footerLink: 'Connecte-toi.',
   fields: {
     name: { label: 'prénom*', placeholder: '' },
-    email: { label: 'email*', placeholder: 'jean.dev@gmail.com' },
+    email: { label: 'email*', placeholder: 'jean.dev@example.com' },
     password: { label: 'mot de passe*', placeholder: '' },
   },
 }
@@ -18,7 +18,7 @@ export const signInTexts = {
   footerQuestion: 'Pas de compte ? ',
   footerLink: 'Créer un compte maintenant',
   fields: {
-    email: { label: 'email', placeholder: 'jean.dev@gmail.com' },
+    email: { label: 'email', placeholder: 'jean.dev@example.com' },
     password: { label: 'mot de passe', placeholder: '' },
   },
 }

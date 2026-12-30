@@ -38,7 +38,6 @@ Zod et React Hook Form. Les versions exactes sont dans [`docs/TECH.md`](docs/TEC
 - [`docs/`](docs) porte la stack, la stratégie de test et le déroulé d'un ticket.
 - [`testing/`](testing) porte, pour chaque ticket, l'inventaire de ses tests et ses
   scénarios de vérification manuelle.
-- [`maquettes/`](maquettes) porte les extractions Figma, une par flux.
 
 ## Crédits
 
