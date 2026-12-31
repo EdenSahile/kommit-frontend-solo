@@ -10,6 +10,7 @@
 # 2. Surveiller le résultat de la CI
 #    - attend le run lancé sur le commit de tête, pas un run plus ancien déjà vert ;
 #    - si la CI est verte, s'arrête là ;
+#    - si elle n'a ni réussi ni échoué (annulation, run ignoré), prévient et s'arrête ;
 #    - si la CI est rouge, passe à l'étape 3.
 # 3. Lancer la correction
 #    - ouvre une fenêtre Terminal ;
@@ -93,10 +94,27 @@ if [ -z "$run_id" ]; then
   echo "$(date '+%H:%M:%S') aucun run de CI sur ${sha:0:7} après 3 minutes, rien lancé"
   exit 0
 fi
-if gh run watch "$run_id" --repo "$repo" --exit-status --interval 10 > /dev/null 2>&1; then
-  echo "$(date '+%H:%M:%S') PR $repo#$n verte sur ${sha:0:7}, rien à faire"
-  exit 0
-fi
+# La conclusion se lit apres coup, jamais au code de sortie de `gh run watch`.
+# `--exit-status` rend un code non nul pour tout ce qui n'est pas un succes : le
+# 30/12/2026, un `gh run cancel` lance a la main sur la PR #14 a donc fait conclure
+# a une CI rouge, et ouvert un goal en bypassPermissions qui n'avait rien a corriger.
+gh run watch "$run_id" --repo "$repo" --interval 10 > /dev/null 2>&1
+conclusion=$(gh run view "$run_id" --repo "$repo" --json conclusion -q .conclusion 2>/dev/null)
+case "$conclusion" in
+  success)
+    echo "$(date '+%H:%M:%S') PR $repo#$n verte sur ${sha:0:7}, rien à faire"
+    exit 0
+    ;;
+  failure | timed_out)
+    ;;
+  *)
+    # Ni verte ni en echec : annulation, run ignore, approbation attendue. Il n'y a rien
+    # a corriger dans le code, et le silence laisserait croire que la CI est passee.
+    echo "$(date '+%H:%M:%S') PR $repo#$n : conclusion « ${conclusion:-vide} » sur ${sha:0:7}, ni verte ni en échec, aucun goal lancé"
+    osascript -e "display notification \"Conclusion « ${conclusion:-vide} », aucune correction lancée.\" with title \"fix-ci : PR #$n ni verte ni rouge\"" > /dev/null 2>&1
+    exit 0
+    ;;
+esac
 
 # 3. Lancer la correction
 echo "$(date '+%H:%M:%S') PR $repo#$n rouge sur ${sha:0:7}, ouverture de la fenêtre du goal"
